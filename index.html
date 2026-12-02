@@ -172,6 +172,22 @@ details.form[open] summary em:after{content:" ▲"}details.form:not([open]) summ
 .ssn{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--a2) 12%,transparent);border:1px solid color-mix(in srgb,var(--a2) 40%,transparent);border-radius:14px;padding:8px 12px;margin:0 0 10px;font-size:13px;font-weight:700}
 .ssn b{color:var(--a2)}
 
+/* 일시정지 · 메뉴 */
+.shead .top{display:flex;align-items:center;gap:8px}
+.shead .who{flex:1;min-width:0}
+.shead .who small{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--mu)}
+.shead .who .elapsed{display:block;font-size:24px;line-height:1.1}
+.icb{flex:0 0 auto;width:42px;height:42px;border-radius:13px;background:var(--s2);border:1px solid var(--ln);display:flex;align-items:center;justify-content:center}
+.dot.off{background:var(--mu);box-shadow:none;animation:none}
+.paused{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1f1a10;border:1px solid #4a3a16;border-radius:16px;padding:10px 12px;margin:12px 0 0;font-size:13px;font-weight:700;color:#ffd38a}
+.paused button{flex:0 0 auto;background:var(--a1);color:#0a0a0c;border-radius:12px;padding:9px 14px;font-weight:900;font-size:14px}
+.ml{margin:0;padding:0;list-style:none}
+.ml button{width:100%;text-align:left;display:block;padding:13px 6px;border-bottom:1px solid var(--ln)}
+.ml li:last-child button{border:0}
+.ml b{display:block;font-size:15.5px;font-weight:800}
+.ml small{color:var(--mu);font-size:12.5px}
+.ml .danger b{color:#ff6b8f}
+
 /* 운동 고르기 */
 .pick{background:var(--s1);border:1px solid var(--ln);border-radius:24px;margin-bottom:12px;overflow:hidden}
 .pick .ph{padding:16px;background:linear-gradient(135deg,var(--d1),var(--d2));color:#0a0a0c}
@@ -369,7 +385,9 @@ const IC={
   check:'<svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   left:'<svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>',
   right:'<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>',
-  list:'<svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>'
+  list:'<svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+  pause:'<svg class="i" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14" stroke-width="3"/></svg>',
+  more:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/></svg>'
 };
 try{if(OK&&get('log')==null){const old=localStorage.getItem('gbx-ul2:log');if(old)set('log',old)}}catch(e){}
 
@@ -386,6 +404,7 @@ let THIS=mon(Date.now());
 if(OK&&!get('start')){const L0=jget('log',[]);set('start',iso(L0.length?mon(L0[0].t):THIS))}
 const startMon=()=>{const s=get('start');const m=s?mon(piso(s)):THIS;return m>THIS?THIS:m};
 const weekNo=m=>Math.round((m-startMon())/(7*DAY))+1;
+const elapsedMs=s=>(s.pausedAt||Date.now())-s.t0-(s.pausedMs||0);
 const clock=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+p2(m):m)+':'+p2(x)};
 
 /* ---------- 기록 ---------- */
@@ -500,8 +519,8 @@ let restDoneShown=0;
 function startRest(s,e,sec,nextName){if(sec<=0)return;ensureAC();s.restEnd=Date.now()+sec*1000;s.restDur=sec;s.restNx=nextName||'';restDoneShown=0;scheduleBeep(sec)}
 function tick(){
   const s=sess(),r=$('rest');
-  const lb=document.querySelector('.elapsed');if(s&&lb)lb.textContent=clock(Date.now()-s.t0);
-  $('liveBadge').hidden=!s;
+  const lb=document.querySelector('.elapsed');if(s&&lb)lb.textContent=clock(elapsedMs(s));
+  $('liveBadge').hidden=!s;if(s)$('liveBadge').textContent=s.pausedAt?'II':'LIVE';
   if(!s||!s.restEnd){r.hidden=true;r.classList.remove('done');return}
   const left=s.restEnd-Date.now();r.hidden=false;
   if(left>0){r.classList.remove('done');$('restLb').textContent='휴식';$('restTm').textContent=clock(left+999);$('restBar').style.width=Math.max(0,Math.min(100,left/(s.restDur*1000)*100))+'%';$('restNx').textContent=s.restNx?' · 다음 '+s.restNx:''}
@@ -522,7 +541,7 @@ function renderHome(){
   const now=new Date(),s=sess(),nd=nextDay(),D=DAYS[nd],ws=weekStats(THIS),L=log();
   let h='<header class="lt"><div><div class="ov">Today · '+weekNo(THIS)+'주차</div><h1>'+(now.getMonth()+1)+'월 '+now.getDate()+'일 '+WD[now.getDay()]+'요일</h1><div class="sub">목표 · 정대진 같은 스포츠모델 체형</div></div></header>';
   if(s){const SD=DAYS[s.d];
-    h+='<div class="card resume" style="--a1:'+SD.c[0]+'"><div class="lbl">진행 중인 운동</div><div class="row" style="margin-top:6px"><div><div class="t">'+SD.ko+' · '+SD.code+'</div><div class="small">'+doneCount(s)+' / '+setCount(s)+' 세트 · 시작 '+clock(Date.now()-s.t0)+' 전</div></div></div>'+
+    h+='<div class="card resume" style="--a1:'+SD.c[0]+'"><div class="lbl">진행 중인 운동</div><div class="row" style="margin-top:6px"><div><div class="t">'+SD.ko+' · '+SD.code+'</div><div class="small">'+(s.pausedAt?'⏸ 일시정지 · ':'')+doneCount(s)+' / '+setCount(s)+' 세트 · 운동 '+clock(elapsedMs(s))+'</div></div></div>'+
        '<button class="cta" style="--d1:'+SD.c[0]+';background:linear-gradient(95deg,'+SD.c[0]+','+SD.c[1]+');color:#0a0a0c" data-go="work" type="button">'+IC.play+'이어서 하기</button></div>';
   }else{
     h+='<div class="today" style="--d1:'+D.c[0]+';--d2:'+D.c[1]+'"><div class="k">NEXT · 오늘 할 운동</div><div class="big">'+D.code+'</div><div class="s">'+D.ko+' · '+D.sub+'</div>'+
@@ -558,8 +577,13 @@ function renderWork(){
   if(!s){document.documentElement.style.removeProperty('--a1');document.documentElement.style.removeProperty('--a2');renderPicker();return}
   const D=DAYS[s.d];document.documentElement.style.setProperty('--a1',D.c[0]);document.documentElement.style.setProperty('--a2',D.c[1]);
   const i=Math.max(0,Math.min(s.i,s.ids.length-1)),id=s.ids[i],e=ALL[id],rows=s.sets[id],p=plan(e),pi=partner(s,i);
-  let h='<div class="shead"><div class="row"><b><span class="dot"></span>진행 중 · '+D.ko+'</b><span class="elapsed num">'+clock(Date.now()-s.t0)+'</span><button class="finbtn" type="button" data-act="finish">완료</button></div>'+
+  const pz=!!s.pausedAt;
+  let h='<div class="shead"><div class="top"><div class="who"><small><span class="dot'+(pz?' off':'')+'"></span>'+(pz?'일시정지':'진행 중')+' · '+D.ko+'</small><span class="elapsed num">'+clock(elapsedMs(s))+'</span></div>'+
+    '<button class="icb" type="button" data-act="'+(pz?'resume':'pause')+'" aria-label="'+(pz?'이어하기':'일시정지')+'">'+(pz?IC.play:IC.pause)+'</button>'+
+    '<button class="icb" type="button" data-act="menu" aria-label="운동 메뉴">'+IC.more+'</button>'+
+    '<button class="finbtn" type="button" data-act="finish">완료</button></div>'+
     '<div class="segs">'+s.ids.map((x,k)=>'<button type="button" data-act="jump" data-k="'+k+'" class="'+(exDone(s,x)?'dn ':'')+(k===i?'cur':'')+'" aria-label="'+ALL[x].n+'"></button>').join('')+'</div></div>';
+  if(pz)h+='<div class="paused"><span>⏸ 일시정지 중 · 시간과 휴식 타이머가 멈췄어요</span><button type="button" data-act="resume">이어하기</button></div>';
   h+='<div class="exh"><div class="c">운동 '+(i+1)+' / '+s.ids.length+(e.ss?' · <em>슈퍼세트 '+e.ss+'</em>':'')+'</div><div class="arrows">'+
      '<button type="button" data-act="prev"'+(i===0?' disabled':'')+' aria-label="이전 운동">'+IC.left+'</button><button type="button" data-act="sheet-list" aria-label="운동 목록">'+IC.list+'</button><button type="button" data-act="next"'+(i===s.ids.length-1?' disabled':'')+' aria-label="다음 운동">'+IC.right+'</button></div></div>';
   h+='<div class="extitle">'+e.n+'</div><div class="chips"><span class="chip m m-'+MUS[e.mus]+'">'+e.mus+'</span><span class="chip">'+e.tag+'</span><span class="chip '+(e.w==='ok'?'ok':'warn')+'">손목 '+(e.w==='ok'?'OK':'주의')+'</span></div>';
@@ -670,6 +694,15 @@ function listSheet(){const s=sess();if(!s)return;
     return '<li class="'+(dn===t?'dn ':'')+(k===s.i?'cur':'')+'"><button type="button" data-act="jump" data-k="'+k+'"><span class="n">'+(k+1)+'</span><span><b>'+e.n+'</b><small>'+e.sets+'×'+e.reps+(e.ss?' · 슈퍼세트 '+e.ss:'')+'</small></span><em class="num">'+(dn===t?'✓ ':'')+dn+'/'+t+'</em></button></li>'}).join('')+
     '</ul><button class="ghost" type="button" data-act="cancel">이번 운동 취소 (기록 안 남김)</button>')}
 
+function resumeS(s){s.pausedMs=(s.pausedMs||0)+(Date.now()-s.pausedAt);s.pausedAt=null;
+  if(s.restLeft>0){ensureAC();s.restEnd=Date.now()+s.restLeft;scheduleBeep(s.restLeft/1000);restDoneShown=0}s.restLeft=null;wake(true)}
+function menuSheet(){const s=sess();if(!s)return;const pz=!!s.pausedAt;
+  openSheet('<h2>운동 메뉴</h2><ul class="ml">'+
+    '<li><button type="button" data-act="'+(pz?'resume':'pause')+'"><b>'+(pz?'▶ 이어하기':'⏸ 일시정지')+'</b><small>'+(pz?'멈춘 곳부터 다시 시간이 흘러요':'운동 시간과 휴식 타이머를 멈춰요')+'</small></button></li>'+
+    '<li><button type="button" data-act="reset-ex"><b>↺ 이 종목 다시</b><small>'+ALL[s.ids[s.i]].n+' 세트 체크만 지워요</small></button></li>'+
+    '<li><button type="button" data-act="reset-all"><b>⟲ 처음부터 다시</b><small>모든 체크와 운동 시간을 0으로 (기록 안 남김)</small></button></li>'+
+    '<li class="danger"><button type="button" data-act="cancel"><b>✕ 운동 취소</b><small>기록 없이 끝내고 홈으로</small></button></li></ul>')}
+
 /* ---------- 이동 · 그리기 ---------- */
 const tabs=['home','work','log','guide'];
 function show(id,scroll){if(tabs.indexOf(id)<0)id='home';
@@ -699,7 +732,7 @@ function finish(){
   s.ids.forEach(id=>{const rows=s.sets[id].filter(x=>x.ok);if(!rows.length)return;sets+=rows.length;rows.forEach(x=>vol+=(+x.kg||0)*(+x.r||0));
     jset('h:'+id,{t:now,sets:rows.map(x=>({kg:x.kg,r:x.r}))});const mk=Math.max(...rows.map(x=>+x.kg||0)),pr=+get('pr:'+id)||0;if(mk>0&&mk>pr){if(pr>0)prs++;set('pr:'+id,String(mk))}});
   if(!sets&&!confirm('체크한 세트가 없어요. 그래도 완료로 남길까요?'))return;
-  const dur=Math.round((now-s.t0)/60000);addLog({d:s.d,t:now,sets,vol:Math.round(vol),dur,prs});
+  const dur=Math.round(elapsedMs(s)/60000);addLog({d:s.d,t:now,sets,vol:Math.round(vol),dur,prs});
   set('sess',null);cancelBeep();wake(false);const D=DAYS[s.d];renderAll();
   openSheet('<div class="sumhero" style="--a1:'+D.c[0]+';--a2:'+D.c[1]+'"><div class="ck">'+IC.check+'</div><b>'+D.ko+' 끝! 수고했어요</b><span class="small">이번 주 '+D.ko+' '+wc(s.d,THIS)+'/2 · 다음은 '+DAYS[other(s.d)].ko+'</span></div>'+
     '<div class="sumgrid"><div><b class="num">'+dur+'분</b><span>운동 시간</span></div><div><b class="num">'+sets+'</b><span>세트</span></div><div><b class="num">'+Math.round(vol).toLocaleString()+'</b><span>볼륨 kg</span></div><div><b class="num">'+prs+'</b><span>PR (최고 무게 갱신)</span></div></div>'+
@@ -722,10 +755,15 @@ document.addEventListener('click',ev=>{
     case 'kg-':case 'kg+':case 'r-':case 'r+':{if(!s)return;const id=s.ids[s.i],e=ALL[id],r=s.sets[id][+ds.k],kg=a[0]==='k';
       if(kg){r.kg=fmt(Math.max(0,(+r.kg||0)+(a==='kg+'?1:-1)*(e.step||2.5)))}else{r.r=Math.max(0,(+r.r||0)+(a==='r+'?1:-1))}
       saveSess(s);const inp=document.querySelector('[data-in="'+(kg?'kg':'r')+'"][data-k="'+ds.k+'"]');if(inp)inp.value=kg?r.kg:r.r;return}
-    case 'chk':{if(!s)return;ensureAC();const i=s.i,id=s.ids[i],r=s.sets[id][+ds.k];r.ok=!r.ok;
+    case 'chk':{if(!s)return;ensureAC();if(s.pausedAt)resumeS(s);const i=s.i,id=s.ids[i],r=s.sets[id][+ds.k];r.ok=!r.ok;
       if(r.ok)afterCheck(s,i,+ds.k);saveSess(s);renderWork();tick();if(s.i!==i)window.scrollTo(0,0);return}
     case 'addset':{if(!s)return;const rows=s.sets[s.ids[s.i]],l=rows[rows.length-1];rows.push({kg:l?l.kg:'',r:l?l.r:'',ok:false});saveSess(s);renderWork();return}
     case 'delset':{if(!s)return;const rows=s.sets[s.ids[s.i]];if(rows.length>1)rows.pop();saveSess(s);renderWork();return}
+    case 'pause':closeSheet();if(s&&!s.pausedAt){s.pausedAt=Date.now();if(s.restEnd){s.restLeft=Math.max(0,s.restEnd-Date.now());s.restEnd=null}cancelBeep();saveSess(s);wake(false);renderWork();tick();toast('⏸ 일시정지')}return;
+    case 'resume':if(s&&s.pausedAt){resumeS(s);saveSess(s)}closeSheet();renderWork();tick();return;
+    case 'menu':menuSheet();return;
+    case 'reset-ex':if(s){s.sets[s.ids[s.i]].forEach(x=>x.ok=false);s.restEnd=null;cancelBeep();saveSess(s);closeSheet();renderWork();tick();toast('↺ '+ALL[s.ids[s.i]].n+' 체크를 지웠어요')}return;
+    case 'reset-all':if(s&&confirm('처음부터 다시 할까요? 체크한 세트와 운동 시간이 모두 0으로 돌아가요.')){cancelBeep();startSession(s.d);closeSheet();renderAll();show('work',true);toast('⟲ 처음부터 다시')}return;
     case 'finish':finish();return;
     case 'sumok':closeSheet();show('home',true);return;
     case 'cancel':if(confirm('이번 운동을 기록 없이 취소할까요?')){set('sess',null);cancelBeep();wake(false);closeSheet();renderAll();show('home',true)}return;
@@ -756,7 +794,7 @@ document.addEventListener('change',ev=>{const el=ev.target;
   else if(el.dataset.wk){renderHome()}
 });
 document.addEventListener('toggle',ev=>{const d=ev.target;if(d.classList&&d.classList.contains('form')){set('formOpen',d.open?'1':'0');const em=d.querySelector('summary em');if(em)em.textContent=d.open?'접기':'펼치기'}},true);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const nt=mon(Date.now());if(nt.getTime()!==THIS.getTime()){THIS=nt;renderAll()}if(sess())wake(true);tick()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const nt=mon(Date.now());if(nt.getTime()!==THIS.getTime()){THIS=nt;renderAll()}{const ss=sess();if(ss&&!ss.pausedAt)wake(true)}tick()}});
 
 if(!OK)$('nosave').hidden=false;
 renderAll();
