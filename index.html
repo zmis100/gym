@@ -187,9 +187,6 @@ details.form[open] summary em:after{content:" ▲"}details.form:not([open]) summ
 .tip .alt{display:block;margin-top:5px;font-size:12.5px;color:var(--mu)}
 .nextbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:var(--r1);padding:15px;background:var(--s2);border:1px solid var(--ln);font-size:16px;font-weight:800}
 .nextbtn.go{background:var(--a1);color:var(--ink);border:0}
-.ssn{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--a2) 12%,transparent);border:1px solid color-mix(in srgb,var(--a2) 40%,transparent);border-radius:var(--r1);padding:8px 12px;margin:0 0 10px;font-size:13px;font-weight:800}
-.ssn small{display:block;font-size:12px;color:var(--mu)}
-.ssn b{color:var(--a2)}
 
 /* 일시정지 · 메뉴 */
 .shead .top{display:flex;align-items:center;gap:8px}
@@ -354,6 +351,17 @@ textarea.code{width:100%;height:80px;margin-top:8px;border:1.5px solid var(--inb
 .sl li em{display:flex;align-items:center;gap:3px}
 .sl li em svg{width:14px;height:14px;stroke-width:3}
 .sl .n{font-size:12px;font-weight:800;color:var(--mu);text-align:center}
+.chip.swapb{display:inline-flex;align-items:center;gap:4px;background:var(--s2);color:var(--tx);border:1.5px solid #3a3a44}
+.chip.swapb svg{width:13px;height:13px;stroke-width:2.6}
+.xnote{margin:-4px 2px 10px;font-size:12.5px;font-weight:800;color:var(--warn)}
+.srow.last .sn b{color:var(--warn)}
+.lastx{margin:2px 4px 2px 54px;font-size:11.5px;font-weight:800;color:var(--warn)}
+.sl.alts li button{grid-template-columns:44px 1fr}
+.sl .ti{width:44px;height:44px;border-radius:var(--r1);background:#ecece7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sl .ti img{max-width:86%;max-height:86%}.sl .ti svg{width:80%}
+.sl .tg{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px;background:var(--s3);color:var(--mu);vertical-align:2px}
+.sl .tg.on{background:var(--a1);color:var(--ink)}
+.tog small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--mu)}
 .sumhero{text-align:center;padding:8px 0 4px}
 .sumhero .ck{width:68px;height:68px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;color:var(--a1)}
 .sumhero .ck svg{width:56px;height:56px;stroke-width:2.5}
@@ -399,8 +407,10 @@ footer{font-size:11.5px;color:var(--mu);line-height:1.6;margin:18px 4px 0}
 
 <script>
 (function(){
-const IMG={"bb_v4": "https://gymboxx-images-prod.supp.fitness/machine/BootyBuilder_Plate-Loaded_Platinum-V4(Hip-thrust).png", "hs_bench": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Benches_Olympic-Flat-Bench.png", "hs_hack": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Linear-Hack-Squat.png", "hs_highrow": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-High-Row.png", "hs_incline": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-Incline-Press.png", "hs_isorow": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-Row.png", "hs_shoulder": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-Shoulder-Press.png", "ic_cable": "https://gymboxx-images-prod.supp.fitness/machine/Icarian_CABLES_8-Stack-Multi-Station-SmCrl", "lf_abs": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Pro2-Series_Abdominal-Crunch.png", "lf_biceps": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Pro2-Series_Biceps-Curl.png", "lf_legcurl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Seated-Leg-Curl.png", "lf_legext": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Leg-Extension.png", "lf_pecfly": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia_Pectoral-Fly_Rear-Deltoid.png", "lg_calf": "https://gymboxx-images-prod.supp.fitness/machine/Legend-Fitness_PLATE_LOADED_Standing-Calf-O9c9j", "mx_pecfly": "https://gymboxx-images-prod.supp.fitness/machine/Matrix_Pin_Ultra_Pec-Fly-Rear-Delt-G7-S22.png", "nt_legpress": "https://gymboxx-images-prod.supp.fitness/machine/NEWTECH_Plate-Loaded_M-TORTURE-LINE_Power-Leg-Press.png", "us_chest": "https://gymboxx-images-prod.supp.fitness/machine/USP_Plate-Loaded_Leverage_Chest+Press.png", "us_rack": "https://gymboxx-images-prod.supp.fitness/machine/USP_RACKS_Half-Rack-with-Weightlifting-Platform.png"}, FRM={"f_butterfly_0": "img/f_butterfly_0.webp", "f_butterfly_1": "img/f_butterfly_1.webp", "f_calf_0": "img/f_calf_0.webp", "f_calf_1": "img/f_calf_1.webp", "f_chestpress_0": "img/f_chestpress_0.webp", "f_chestpress_1": "img/f_chestpress_1.webp", "f_crunch_0": "img/f_crunch_0.webp", "f_crunch_1": "img/f_crunch_1.webp", "f_curl_0": "img/f_curl_0.webp", "f_curl_1": "img/f_curl_1.webp", "f_hack_0": "img/f_hack_0.webp", "f_hack_1": "img/f_hack_1.webp", "f_highrow_0": "img/f_highrow_0.webp", "f_highrow_1": "img/f_highrow_1.webp", "f_hipthrust_0": "img/f_hipthrust_0.webp", "f_hipthrust_1": "img/f_hipthrust_1.webp", "f_incline_0": "img/f_incline_0.webp", "f_incline_1": "img/f_incline_1.webp", "f_isorow_0": "img/f_isorow_0.webp", "f_isorow_1": "img/f_isorow_1.webp", "f_lateral_0": "img/f_lateral_0.webp", "f_lateral_1": "img/f_lateral_1.webp", "f_legcurl_0": "img/f_legcurl_0.webp", "f_legcurl_1": "img/f_legcurl_1.webp", "f_legext_0": "img/f_legext_0.webp", "f_legext_1": "img/f_legext_1.webp", "f_legpress_0": "img/f_legpress_0.webp", "f_legpress_1": "img/f_legpress_1.webp", "f_pushdown_0": "img/f_pushdown_0.webp", "f_pushdown_1": "img/f_pushdown_1.webp", "f_reversefly_0": "img/f_reversefly_0.webp", "f_reversefly_1": "img/f_reversefly_1.webp", "f_shoulder_0": "img/f_shoulder_0.webp", "f_shoulder_1": "img/f_shoulder_1.webp"};
-const EXTRA=[{img:'us_rack'},{img:'hs_bench'}];
+const IMG={"bb_v4": "https://gymboxx-images-prod.supp.fitness/machine/BootyBuilder_Plate-Loaded_Platinum-V4(Hip-thrust).png", "hs_bench": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Benches_Olympic-Flat-Bench.png", "hs_highrow": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-High-Row.png", "hs_incline": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-Incline-Press.png", "hs_isorow": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-Row.png", "hs_shoulder": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-Shoulder-Press.png", "ic_cable": "https://gymboxx-images-prod.supp.fitness/machine/Icarian_CABLES_8-Stack-Multi-Station-SmCrl", "lf_abs": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Pro2-Series_Abdominal-Crunch.png", "lf_biceps": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Pro2-Series_Biceps-Curl.png", "lf_legcurl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Seated-Leg-Curl.png", "lf_legext": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Leg-Extension.png", "lf_pecfly": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia_Pectoral-Fly_Rear-Deltoid.png", "lg_calf": "https://gymboxx-images-prod.supp.fitness/machine/Legend-Fitness_PLATE_LOADED_Standing-Calf-O9c9j", "mx_pecfly": "https://gymboxx-images-prod.supp.fitness/machine/Matrix_Pin_Ultra_Pec-Fly-Rear-Delt-G7-S22.png", "nt_legpress": "https://gymboxx-images-prod.supp.fitness/machine/NEWTECH_Plate-Loaded_M-TORTURE-LINE_Power-Leg-Press.png", "us_chest": "https://gymboxx-images-prod.supp.fitness/machine/USP_Plate-Loaded_Leverage_Chest+Press.png", "us_rack": "https://gymboxx-images-prod.supp.fitness/machine/USP_RACKS_Half-Rack-with-Weightlifting-Platform.png"}, FRM={"f_butterfly_0": "img/f_butterfly_0.webp", "f_butterfly_1": "img/f_butterfly_1.webp", "f_calf_0": "img/f_calf_0.webp", "f_calf_1": "img/f_calf_1.webp", "f_chestpress_0": "img/f_chestpress_0.webp", "f_chestpress_1": "img/f_chestpress_1.webp", "f_crunch_0": "img/f_crunch_0.webp", "f_crunch_1": "img/f_crunch_1.webp", "f_curl_0": "img/f_curl_0.webp", "f_curl_1": "img/f_curl_1.webp", "f_highrow_0": "img/f_highrow_0.webp", "f_highrow_1": "img/f_highrow_1.webp", "f_hipthrust_0": "img/f_hipthrust_0.webp", "f_hipthrust_1": "img/f_hipthrust_1.webp", "f_incline_0": "img/f_incline_0.webp", "f_incline_1": "img/f_incline_1.webp", "f_isorow_0": "img/f_isorow_0.webp", "f_isorow_1": "img/f_isorow_1.webp", "f_lateral_0": "img/f_lateral_0.webp", "f_lateral_1": "img/f_lateral_1.webp", "f_legcurl_0": "img/f_legcurl_0.webp", "f_legcurl_1": "img/f_legcurl_1.webp", "f_legext_0": "img/f_legext_0.webp", "f_legext_1": "img/f_legext_1.webp", "f_legpress_0": "img/f_legpress_0.webp", "f_legpress_1": "img/f_legpress_1.webp", "f_pushdown_0": "img/f_pushdown_0.webp", "f_pushdown_1": "img/f_pushdown_1.webp", "f_reversefly_0": "img/f_reversefly_0.webp", "f_reversefly_1": "img/f_reversefly_1.webp", "f_shoulder_0": "img/f_shoulder_0.webp", "f_shoulder_1": "img/f_shoulder_1.webp"};
+const GB='https://gymboxx-images-prod.supp.fitness/machine/';
+Object.assign(IMG,{lf_pulldown:GB+'Life-Fitness_Pin_Insignia-Series_Pulldown.png',lf_row:GB+'Life-Fitness_Pin_Insignia-Series_Row.png',lf_shoulder:GB+'Life-Fitness_Pin_Insignia-Series_Shoulder-Press.png',lf_triext:GB+'Life-Fitness_Pin_Pro2-Series_Triceps-Extension.png',mx_assist:GB+'Matrix_Pin_Versa_Chin-_-Dip-Assist.png',hs_tbar:GB+'Hammer-Strength_Plate-Loaded_T-Bar-Row.png',hs_vsquat:GB+'Hammer-Strength_Plate-Loaded_V-Squat.png',bb_vsquat:GB+'BB_Squat_1SQ.png',hs_incbench:GB+'Hammer-Strength_Benches_Olympic-Incline-Bench.png',ho_pulldown:GB+'Hoist_Plate-Loaded_ROC-IT-Plate-Loaded_Lat-Pulldown.png'});
+['f_pulldown','f_pullup','f_row','f_tbar','f_triext','f_rdl','f_bbincline'].forEach(k=>{FRM[k+'_0']='img/'+k+'_0.webp';FRM[k+'_1']='img/'+k+'_1.webp'});
 const P='gbx-ul3:';
 let OK=true;
 try{localStorage.setItem(P+'_t','1');OK=localStorage.getItem(P+'_t')==='1';localStorage.removeItem(P+'_t')}catch(e){OK=false}
@@ -419,6 +429,7 @@ const IC={
   pause:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14" stroke-width="3"/></svg>',
   more:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/></svg>'
 };
+IC.swap='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>';
 try{if(OK&&get('log')==null){const old=localStorage.getItem('gbx-ul2:log');if(old)set('log',old)}}catch(e){}
 
 /* ---------- 날짜 ---------- */
@@ -446,63 +457,102 @@ function rmLog(d,m){const L=log();for(let i=L.length-1;i>=0;i--){if(L[i].d===d&&
 const WK=()=>jget('wk',{});
 const wget=(m,k)=>{const w=WK()[iso(m)];return w&&w[k]!=null&&w[k]!==''?w[k]:null};
 function wset(key,k,v){const a=WK();a[key]=a[key]||{};if(v==null||v==='')delete a[key][k];else a[key][k]=v;jset('wk',a)}
-const lv=()=>get('lv')==='1'?1:2;
+const wr=()=>get('wr')==='1';
 function pair2(){const a=wget(THIS,'p2'),b=wget(addD(THIS,-7),'p2'),c=wget(addD(THIS,-14),'p2');return a!=null?[b,a]:[c,b]}
-function lvCheck(){const a1=wget(THIS,'p1'),b1=wget(addD(THIS,-7),'p1'),p1=a1!=null?a1:b1,pr=pair2();
-  const c1=p1!=null&&p1<=2,c2=pr[0]!=null&&pr[1]!=null&&pr[0]<=2&&pr[1]<=2;return {p1,p1w:a1!=null?'이번 주':'지난주',c1,pr,c2,ok:c1&&c2}}
-function lv3Check(){const at=get('lv2at')||iso(startMon());const w=Math.round((THIS-mon(piso(at)))/(7*DAY))+1,pr=pair2();
-  return {w,ok:w>=3&&pr[0]!=null&&pr[1]!=null&&pr[0]<=2&&pr[1]<=2}}
+function wrCheck(){const at=get('wrat')||iso(THIS);const w=Math.max(1,Math.round((THIS-mon(piso(at)))/(7*DAY))+1),pr=pair2();
+  return {w,pr,ok:pr[0]!=null&&pr[1]!=null&&pr[0]<=2&&pr[1]<=2}}
 
 /* ---------- 루틴 ---------- */
 const MUS={'등':'lime','가슴':'mag','어깨':'cyan','팔':'vio','하체':'org','복근':'yel'};
 const DAYS={U:{code:'UPPER',ko:'상체',sub:'가슴 · 등 · 어깨 · 팔',c:['#c6ff3d','#22d3ee']},L:{code:'LOWER',ko:'하체',sub:'허벅지 · 엉덩이 · 종아리 · 복근',c:['#ffb03d','#ff3d81']}};
 const DB_SVG='<svg viewBox="0 0 200 90" aria-hidden="true"><g fill="#2b2b33"><rect x="14" y="22" width="16" height="46" rx="4"/><rect x="32" y="12" width="20" height="66" rx="5"/><rect x="148" y="12" width="20" height="66" rx="5"/><rect x="170" y="22" width="16" height="46" rx="4"/></g><rect x="52" y="38" width="96" height="14" rx="5" fill="#8a8a95"/></svg>';
-const U_BASE=[
- {id:'U1',n:'하이 로우',m:'해머스트렝스 · Iso-Lateral High Row',img:'hs_highrow',f:'f_highrow',mus:'등',tag:'넓이 · V라인',w:'ok',sets:4,reps:'8–12',rest:'90초',
-  tip:'의자를 맞춰 손잡이가 머리 위 앞쪽에 오게. 팔꿈치를 옆구리로 끌어내리며 가슴을 펴기. 위에서 당겨 내리는 각도라 광배(등 넓이)에 들어가요. 손은 갈고리처럼.'},
- {id:'U2',n:'덤벨 사이드 레터럴',m:'덤벨존 · 가벼운 덤벨',img:'DB',f:'f_lateral',mus:'어깨',tag:'측면 · 최우선',w:'ok',sets:5,reps:'12–20',rest:'45초',step:1,
-  tip:'팔꿈치를 살짝 굽힌 채 어깨 높이까지만. 손목은 일자로 고정, 반동 없이. 어깨 넓이의 핵심이라 힘 있을 때 2번째로.',alt:'손목이 불편하면: 이카리안 케이블 낮은 도르래 + 커프를 팔뚝에 감고 같은 동작'},
- {id:'U3',n:'펙덱 플라이',m:'라이프피트니스 · Pectoral Fly/Rear Deltoid',img:'lf_pecfly',f:'f_butterfly',mus:'가슴',tag:'메인',w:'ok',sets:3,reps:'10–15',rest:'60초',
+/* 종목 — id는 기록 저장 이름(h:·pr:)이라 바꾸지 않기. 루틴에서 빠진 종목도 예전 기록 보기용으로 남겨 둠
+   step: kg 한 칸(없으면 5 = 핀 한 칸, 원판 머신 10 = 한쪽 5kg씩 합계) · lad: 덤벨 4kg까지 1kg, 그 뒤 2kg
+   bw: 맨몸(kg 칸 = 벨트에 단 무게) · rev: 어시스트(보조 kg 줄이는 게 증량) · c: 다관절(마지막 세트도 1~2개 남기기) */
+const EX=[
+ {id:'UP1',n:'랫풀다운',m:'라이프피트니스 Insignia · Pulldown',img:'lf_pulldown',f:'f_pulldown',mus:'등',tag:'넓이 · 메인',w:'ok',sets:4,reps:'8–15',rest:'2분',
+  tip:'허벅지 패드를 단단히 고정하고 가슴을 들기. 팔꿈치를 옆구리 쪽으로 끌어내려 쇄골 높이까지. 올라갈 때 2초, 어깨가 귀 쪽으로 딸려 올라가지 않게. 손은 갈고리처럼.'},
+ {id:'UP2',n:'턱걸이',m:'매트릭스 친·딥 어시스트(보조 없이) 또는 하프랙 봉',img:'mx_assist',f:'f_pullup',mus:'등',tag:'넓이 · 맨몸',w:'ok',sets:4,reps:'5–10',rest:'2분',bw:1,
+  tip:'kg 칸은 비워 두고 회수만 적기. 매달린 채 어깨를 먼저 내리고 가슴을 봉 쪽으로. 반동 없이 끝까지 내려오기.',alt:'4세트 모두 10회면 벨트에 5kg 달기 (kg 칸에 5)'},
+ {id:'UP3',n:'어시스트 턱걸이',m:'매트릭스 Versa · Chin/Dip Assist',img:'mx_assist',f:'f_pullup',fd:'사진은 맨몸 턱걸이. 기구는 무릎 패드가 몸을 받쳐 줘요',mus:'등',tag:'넓이 · 보조',w:'ok',sets:4,reps:'8–12',rest:'2분',rev:1,
+  tip:'kg 칸에 보조 무게를 적기. 보조가 클수록 쉬워요. 맨몸으로 5회가 안 되는 날에.',alt:'4세트 모두 12회면 보조를 5kg 줄이기. 보조 0이 되면 턱걸이로'},
+ {id:'U1',n:'하이 로우',m:'해머스트렝스 · Iso-Lateral High Row',img:'hs_highrow',f:'f_highrow',mus:'등',tag:'넓이',w:'ok',sets:4,reps:'8–15',rest:'2분',step:10,
+  tip:'의자를 맞춰 손잡이가 머리 위 앞쪽에 오게. 팔꿈치를 옆구리로 끌어내리며 가슴을 펴기. 무게는 두 팔 합계로 적기.'},
+ {id:'UP5',n:'원판 랫풀다운',m:'호이스트 · USP · 해머스트렝스 중 빈 것',img:'ho_pulldown',f:'f_pulldown',fd:'같은 종류 동작 사진',mus:'등',tag:'넓이',w:'ok',sets:4,reps:'8–15',rest:'2분',step:10,
+  tip:'라이프피트니스가 차 있을 때. 기구마다 무게 느낌이 달라서 되도록 늘 같은 기구로 하고, 무게는 합계로 적기.'},
+ {id:'UL1',n:'인클라인 프레스',m:'해머스트렝스 · Iso-Lateral Incline Press',img:'hs_incline',f:'f_incline',mus:'가슴',tag:'윗가슴 · 메인',w:'warn',sets:4,reps:'6–15',rest:'2.5~3분',step:10,c:1,pain:1,
+  tip:'무게는 양쪽 합계로 적기. 등을 패드에 붙이고 어깨를 뒤로 모은 채 밀기. 손목은 팔뚝과 일자. 미는 중 통증이 3을 넘으면 그 세트에서 멈추기.'},
+ {id:'UB1',n:'바벨 인클라인',m:'해머스트렝스 · Olympic Incline Bench (바벨)',img:'hs_incbench',f:'f_bbincline',mus:'가슴',tag:'윗가슴',w:'warn',sets:4,reps:'6–12',rest:'2.5~3분',step:10,c:1,pain:1,
+  tip:'봉 무게(20kg)까지 합쳐 적기. 엄지로 바를 감싸 쥐고 손목은 일자. 받쳐 줄 사람이 없으니 실패까지 가지 않기. 해머 머신이 차 있을 때만.'},
+ {id:'UR1',n:'시티드 로우',m:'라이프피트니스 Insignia · Row',img:'lf_row',f:'f_row',fd:'사진은 케이블 버전. 기구는 가슴 패드에 기대서 당겨요',mus:'등',tag:'두께',w:'ok',sets:3,reps:'8–15',rest:'90초~2분',
+  tip:'가슴을 패드에 붙이고 팔꿈치를 뒤로. 끝에서 어깨뼈를 모으고 1초. 허리는 패드에 맡기기.'},
+ {id:'UR2',n:'T바 로우',m:'해머스트렝스 · T-Bar Row',img:'hs_tbar',f:'f_tbar',fd:'같은 종류(가슴 받침) 기구 사진',mus:'등',tag:'두께',w:'ok',sets:3,reps:'8–15',rest:'90초~2분',
+  tip:'가슴을 받침에 대고 팔꿈치를 몸 뒤로. 시티드 로우가 차 있을 때.',alt:'원판 꽂는 봉이 하나면 5kg 한 장 = +5kg. 봉이 양쪽이면 kg 칸을 +10으로 고쳐 적기'},
+ {id:'U4',n:'아이소 로우',m:'해머스트렝스 · Iso-Lateral Row',img:'hs_isorow',f:'f_isorow',mus:'등',tag:'두께',w:'ok',sets:3,reps:'8–15',rest:'90초~2분',step:10,
+  tip:'가슴을 패드에 붙이고 팔꿈치를 뒤로. 끝에서 어깨뼈를 모으고 1초. 무게는 두 팔 합계로 적기.'},
+ {id:'US1',n:'숄더프레스',m:'라이프피트니스 Insignia · Shoulder Press',img:'lf_shoulder',f:'f_shoulder',mus:'어깨',tag:'전면 · 메인',w:'warn',sets:3,reps:'8–15',rest:'2분',c:1,
+  tip:'등을 패드에 붙이고 손잡이가 어깨 높이에서 시작하게 의자 맞추기. 머리 위에서 손목이 뒤로 넘어가지 않게. 팔꿈치를 끝까지 잠그지 않기.'},
+ {id:'UL2',n:'원판 숄더프레스',m:'해머스트렝스 · Iso-Lateral Shoulder Press',img:'hs_shoulder',f:'f_shoulder',mus:'어깨',tag:'전면',w:'warn',sets:3,reps:'6–15',rest:'2분',step:10,c:1,
+  tip:'라이프피트니스가 차 있을 때. 무게는 양쪽 합계로 적기. 머리 위에서 손목이 뒤로 넘어가지 않게.'},
+ {id:'U2',n:'덤벨 사이드 레터럴',m:'덤벨존 · 가벼운 덤벨',img:'DB',f:'f_lateral',mus:'어깨',tag:'측면 · 최우선',w:'ok',sets:4,reps:'12–20',rest:'60초',lad:1,
+  tip:'팔꿈치를 살짝 굽힌 채 어깨 높이까지만. 손목은 일자로 고정, 반동 없이. 덤벨 하나 무게를 적기.',alt:'덤벨은 4kg까지 1kg씩, 그 뒤 6 · 8 · 10kg처럼 2kg씩 올라가요'},
+ {id:'U3',n:'펙덱 플라이',m:'라이프피트니스 · Pectoral Fly/Rear Deltoid',img:'lf_pecfly',f:'f_butterfly',mus:'가슴',tag:'마무리',w:'ok',sets:3,reps:'8–15',rest:'60초',
   tip:'가슴을 내밀고 팔꿈치로 모으기. 모은 지점에서 1초 꽉. 손잡이는 가볍게 쥐고 손목은 힘 빼기.'},
- {id:'U4',n:'아이소 로우',m:'해머스트렝스 · Iso-Lateral Row',img:'hs_isorow',f:'f_isorow',mus:'등',tag:'두께',w:'ok',sets:3,reps:'10–12',rest:'90초',
-  tip:'가슴을 패드에 붙이고 팔꿈치를 뒤로. 끝에서 어깨뼈를 모으고 1초. 양팔이 따로 움직여서 좌우 균형 맞추기 좋아요.'},
- {id:'U5',n:'로우 시트 펙덱',m:'매트릭스 Ultra · Pec Fly/Rear Delt (시트 낮춤)',img:'mx_pecfly',f:'f_butterfly',fd:'같은 펙덱 동작, 시트만 낮춰서',mus:'가슴',tag:'윗가슴',w:'ok',sets:3,reps:'12–15',rest:'60초',
-  tip:'시트를 2~3칸 낮춰 손잡이가 어깨보다 조금 높게 오게. 팔을 살짝 위쪽(턱 방향)으로 모은다는 느낌, 모은 지점에서 1초 꽉. 손목은 일자.',alt:'매트릭스가 차 있으면 3번 라이프피트니스 펙덱에서 시트만 낮춰서 그대로'}
-];
-const U_TEST={id:'U6',n:'체스트프레스 테스트',m:'USP Leverage · Chest Press',img:'us_chest',f:'f_chestpress',mus:'가슴',tag:'손목 테스트',w:'warn',sets:2,reps:'12',rest:'90초',pain:1,
-  tip:'원판 없이 빈 무게부터. 손바닥이 마주 보게 잡을 수 있는 손잡이로. 통증이 3을 넘으면 바로 멈추고 펙덱 한 세트 더. 리스트랩 OK.'};
-const U_LV2=[
- {id:'UL1',n:'인클라인 프레스',m:'해머스트렝스 · Iso-Lateral Incline Press',img:'hs_incline',f:'f_incline',mus:'가슴',tag:'윗가슴',w:'warn',sets:3,reps:'8–10',rest:'2분',pain:1,
-  tip:'양팔이 따로 움직여서 아픈 쪽만 가볍게 조절 가능. 미는 중 통증이 3을 넘으면 그 세트에서 멈추기.'},
- {id:'UL2',n:'숄더프레스',m:'해머스트렝스 · Iso-Lateral Shoulder Press',img:'hs_shoulder',f:'f_shoulder',mus:'어깨',tag:'전면',w:'warn',sets:3,reps:'10–12',rest:'90초',
-  tip:'머리 위에서 손목이 뒤로 넘어가지 않게. 통증 3 넘으면 빼기.'}
-];
-const U_AFTER=[
- {id:'U7',n:'리어델트 플라이',m:'매트릭스 · Pec Fly/Rear Delt',img:'mx_pecfly',f:'f_reversefly',mus:'어깨',tag:'후면',w:'ok',sets:3,reps:'15–20',rest:'45초',
+ {id:'U7',n:'리어델트 플라이',m:'매트릭스 · Pec Fly/Rear Delt',img:'mx_pecfly',f:'f_reversefly',mus:'어깨',tag:'후면',w:'ok',sets:3,reps:'12–20',rest:'60초',
   tip:'기구를 보고 앉아 팔을 뒤로 벌리기. 무게 욕심 없이 어깨 뒤쪽에만. 옆에서 볼 때 어깨가 둥글게 차 보여요.'},
- {id:'U8',ss:'A',n:'바이셉스 컬',m:'라이프피트니스 Pro2 · Biceps Curl',img:'lf_biceps',f:'f_curl',mus:'팔',tag:'이두',w:'warn',sets:3,reps:'10–12',rest:'바로',
-  tip:'팔꿈치를 패드에 고정. 컬은 손이 손등 쪽으로 젖혀지는 힘이 걸려서 가볍게 시작, 통증 3 넘으면 빼기.'},
- {id:'U9',ss:'A',n:'로프 푸시다운',m:'이카리안 · 8-Stack Multi-Station (높은 도르래)',img:'ic_cable',f:'f_pushdown',mus:'팔',tag:'삼두',w:'warn',sets:3,reps:'12–15',rest:'60초',
-  tip:'로프를 세로로 잡고 팔꿈치는 옆구리에 고정, 맨 아래에서 로프 벌리기. 손목은 일자.'}
-];
-const L_EX=[
- {id:'L1',n:'핵스쿼트',m:'해머스트렝스 · Linear Hack Squat',img:'hs_hack',f:'f_hack',mus:'하체',tag:'메인',w:'ok',sets:4,reps:'6–10',rest:'2~3분',
-  tip:'깊게 앉고 무릎은 발끝 방향. 손잡이는 균형만, 체중 싣지 않기.'},
- {id:'L2',n:'45° 레그프레스',m:'뉴텍 M-TORTURE · Power Leg Press',img:'nt_legpress',f:'f_legpress',mus:'하체',tag:'허벅지 · 엉덩이',w:'ok',sets:3,reps:'10–12',rest:'2분',
+ {id:'U8',n:'바이셉스 컬',m:'라이프피트니스 Pro2 · Biceps Curl',img:'lf_biceps',f:'f_curl',mus:'팔',tag:'이두',w:'warn',sets:3,reps:'10–15',rest:'60~90초',
+  tip:'팔꿈치를 패드에 고정. 올릴 때 1초 꽉, 내릴 때 2~3초. 손목은 일자로.'},
+ {id:'UT1',n:'트라이셉스 익스텐션',m:'라이프피트니스 Pro2 · Triceps Extension',img:'lf_triext',f:'f_triext',fd:'같은 종류 기구 사진',mus:'팔',tag:'삼두',w:'ok',sets:3,reps:'8–15',rest:'60~90초',
+  tip:'팔꿈치를 패드에 고정하고 팔꿈치만 펴기. 끝에서 1초 꽉, 돌아올 때 2초.'},
+ {id:'U9',n:'로프 푸시다운',m:'이카리안 · 8-Stack Multi-Station (높은 도르래)',img:'ic_cable',f:'f_pushdown',mus:'팔',tag:'삼두',w:'warn',sets:3,reps:'8–15',rest:'60~90초',
+  tip:'트라이셉스 머신이 차 있을 때. 로프를 세로로 잡고 팔꿈치는 옆구리에 고정, 맨 아래에서 로프 벌리기. 손목은 일자.'},
+ {id:'L1',n:'V스쿼트',m:'해머스트렝스 · V-Squat',img:'hs_vsquat',f:'',mus:'하체',tag:'메인',w:'ok',sets:4,reps:'6–12',rest:'2.5~3분',step:10,c:1,
+  tip:'무게는 양쪽 합계로 적기. 어깨 패드 밑에 단단히 서고 발은 골반 너비. 깊게 앉고 무릎은 발끝 방향. 손잡이는 균형만.'},
+ {id:'L1B',n:'부티빌더 V스쿼트',m:'부티빌더 · V Squat',img:'bb_vsquat',f:'',mus:'하체',tag:'메인',w:'ok',sets:4,reps:'6–12',rest:'2.5~3분',step:10,c:1,
+  tip:'해머 V스쿼트가 차 있을 때. 기구가 달라서 기록은 따로예요. 깊게 앉고 무릎은 발끝 방향.'},
+ {id:'L4',n:'레그 익스텐션',m:'라이프피트니스 Insignia · Leg Extension',img:'lf_legext',f:'f_legext',mus:'하체',tag:'허벅지 앞',w:'ok',sets:3,reps:'10–15',rest:'60~90초',tip:'맨 위에서 1초 꽉. RDL 전에 허리를 쉬게 하는 자리이기도 해요.'},
+ {id:'LR1',n:'바벨 RDL',m:'USP · Half Rack (루마니안 데드리프트)',img:'us_rack',f:'f_rdl',mus:'하체',tag:'햄스트링 · 엉덩이',w:'ok',sets:3,reps:'8–12',rest:'2분',step:10,c:1,
+  tip:'봉 무게(20kg)까지 합쳐 적기, 40kg부터. 걸이를 허벅지 중간 높이에 두고 들어서 한 걸음 뒤로(바닥에서 들지 않기). 등을 편 채 엉덩이를 뒤로 빼며 내리고, 엉덩이가 더 안 빠지는 지점(보통 무릎 바로 아래)까지만.',alt:'70kg쯤부터 리프팅 스트랩, 휴식은 2.5~3분'},
+ {id:'L5',n:'시티드 레그컬',m:'라이프피트니스 Insignia · Seated Leg Curl',img:'lf_legcurl',f:'f_legcurl',mus:'하체',tag:'햄스트링',w:'ok',sets:3,reps:'10–15',rest:'60~90초',tip:'허벅지 패드를 단단히 고정, 내릴 때 3초.'},
+ {id:'L6',n:'스탠딩 카프레이즈',m:'레전드 피트니스 · Standing Calf',img:'lg_calf',f:'f_calf',mus:'하체',tag:'종아리',w:'ok',sets:4,reps:'10–15',rest:'60초',step:10,tip:'어깨 패드로 받치고 손잡이는 균형만. 맨 아래에서 1~2초 멈추기(튕기지 않기), 맨 위에서 1초 꽉.'},
+ {id:'L7',n:'앱도미널 크런치',m:'라이프피트니스 Pro2 · Abdominal Crunch',img:'lf_abs',f:'f_crunch',mus:'복근',tag:'식스팩',w:'ok',sets:3,reps:'10–20',rest:'60초',tip:'손잡이를 팔로 당기지 말고 배로 몸을 말기.'},
+ /* 루틴에서 뺀 종목 (예전 기록 보기용) */
+ {id:'U5',n:'로우 시트 펙덱',m:'매트릭스 Ultra · Pec Fly/Rear Delt (시트 낮춤)',img:'mx_pecfly',f:'f_butterfly',fd:'같은 펙덱 동작, 시트만 낮춰서',mus:'가슴',tag:'윗가슴',w:'ok',sets:3,reps:'12–15',rest:'60초',
+  tip:'시트를 2~3칸 낮춰 손잡이가 어깨보다 조금 높게 오게. 팔을 살짝 위쪽(턱 방향)으로 모은다는 느낌, 모은 지점에서 1초 꽉. 손목은 일자.'},
+ {id:'U6',n:'체스트프레스 테스트',m:'USP Leverage · Chest Press',img:'us_chest',f:'f_chestpress',mus:'가슴',tag:'손목 테스트',w:'warn',sets:2,reps:'12',rest:'90초',pain:1,
+  tip:'원판 없이 빈 무게부터. 손바닥이 마주 보게 잡을 수 있는 손잡이로. 통증이 3을 넘으면 바로 멈추기.'},
+ {id:'L2',n:'45° 레그프레스',m:'뉴텍 M-TORTURE · Power Leg Press',img:'nt_legpress',f:'f_legpress',mus:'하체',tag:'허벅지 · 엉덩이',w:'ok',sets:3,reps:'10–12',rest:'2분',step:10,
   tip:'발은 골반 너비, 엉덩이가 패드에서 뜨지 않는 깊이까지. 무릎을 끝까지 잠그지 않기. 원판은 양손으로.'},
- {id:'L3',n:'힙쓰러스트',m:'부티빌더 · Platinum V4 (Hip thrust)',img:'bb_v4',f:'f_hipthrust',fd:'사진은 바벨 버전이에요 (머신 사진 없음). 동작은 같아요',mus:'하체',tag:'엉덩이',w:'ok',sets:3,reps:'8–12',rest:'2분',
-  tip:'맨 위에서 엉덩이 1초 조이기. 허리를 젖히지 말고 골반을 말아 올리는 느낌.'},
- {id:'L4',n:'레그 익스텐션',m:'라이프피트니스 Insignia · Leg Extension',img:'lf_legext',f:'f_legext',mus:'하체',tag:'허벅지 앞',w:'ok',sets:3,reps:'12–15',rest:'60초',tip:'맨 위에서 1초 꽉.'},
- {id:'L5',n:'시티드 레그컬',m:'라이프피트니스 Insignia · Seated Leg Curl',img:'lf_legcurl',f:'f_legcurl',mus:'하체',tag:'햄스트링',w:'ok',sets:4,reps:'10–12',rest:'60초',tip:'허벅지 패드를 단단히 고정, 내릴 때 3초.'},
- {id:'L6',n:'스탠딩 카프레이즈',m:'레전드 피트니스 · Standing Calf',img:'lg_calf',f:'f_calf',mus:'하체',tag:'종아리',w:'ok',sets:4,reps:'12–15',rest:'45초',tip:'어깨 패드로 받치고 손잡이는 균형만. 맨 아래에서 1초 늘리기.'},
- {id:'L7',n:'앱도미널 크런치',m:'라이프피트니스 Pro2 · Abdominal Crunch',img:'lf_abs',f:'f_crunch',mus:'복근',tag:'식스팩',w:'ok',sets:3,reps:'12–15',rest:'45초',tip:'손잡이를 팔로 당기지 말고 배로 몸을 말기.'}
+ {id:'L3',n:'힙쓰러스트',m:'부티빌더 · Platinum V4 (Hip thrust)',img:'bb_v4',f:'f_hipthrust',fd:'사진은 바벨 버전이에요 (머신 사진 없음). 동작은 같아요',mus:'하체',tag:'엉덩이',w:'ok',sets:3,reps:'8–12',rest:'2분',step:10,
+  tip:'맨 위에서 엉덩이 1초 조이기. 허리를 젖히지 말고 골반을 말아 올리는 느낌.'}
 ];
-const ALL={};[...U_BASE,U_TEST,...U_LV2,...U_AFTER,...L_EX].forEach(e=>ALL[e.id]=e);
-const list=d=>d==='L'?L_EX:(lv()===2?[...U_BASE,...U_LV2,...U_AFTER]:[...U_BASE,U_TEST,...U_AFTER]);
+const ALL={};EX.forEach(e=>ALL[e.id]=e);
+/* 자리: 첫 번째가 기본 기구, 나머지는 차 있을 때 대체. "앞으로 계속"을 고르면 slot:<이름>에 저장 */
+const SLOT={back:{n:'등 넓이',ids:['UP1','UP2','UP3','U1','UP5']},incl:{n:'윗가슴',ids:['UL1','UB1']},row:{n:'등 두께',ids:['UR1','UR2','U4']},
+  sp:{n:'어깨 전면',ids:['US1','UL2']},tri:{n:'삼두',ids:['UT1','U9']},sq:{n:'하체 메인',ids:['L1','L1B']}};
+/* U: 기본(손목 완치 기준) · W: 손목 아플 때 대체 루틴 · L: 하체 */
+const RT={
+ U:[{s:'back'},{s:'incl'},{s:'row'},{s:'sp'},{id:'U2'},{id:'U3'},{id:'U7'},{id:'U8'},{s:'tri'}],
+ W:[{s:'back'},{s:'incl',ov:{sets:3,reps:'8–15',note:'손목 대체 루틴: 평소보다 가볍게 3세트'}},{s:'row'},{id:'U2',ov:{sets:5,note:'손목 대체 루틴: 숄더프레스 몫까지 5세트'}},{id:'U3'},{id:'U7'},{id:'U8'},{s:'tri'}],
+ L:[{s:'sq'},{id:'L4'},{id:'LR1'},{id:'L5'},{id:'L6'},{id:'L7'},{id:'U2',ov:{sets:3,note:'하체날 마무리 3세트 · 상체 레터럴과 같은 기록'}}]
+};
+const slotPick=k=>{const v=get('slot:'+k),ids=SLOT[k].ids;return ids.indexOf(v)>=0?v:ids[0]};
+const RX=(id,ov,sl)=>Object.assign({},ALL[id],ov||{},{ov:ov||null,slot:sl||null});
+const SE=(s,id)=>RX(id,s.ov&&s.ov[id]);
+const list=d=>RT[d==='L'?'L':(wr()?'W':'U')].map(x=>RX(x.s?slotPick(x.s):x.id,x.ov,x.s));
 const totalSets=d=>list(d).reduce((a,e)=>a+e.sets,0);
-const minutes=d=>d==='L'?65:(lv()===2?85:75);
+const minutes=d=>d==='L'?65:(wr()?65:70);
+/* 한 칸 올리기·내리기 */
+const LAD=[1,2,3,4,6,8,10,12,14,16,18,20,22,24,26,28,30];
+function bump(e,kg,dir){kg=+kg||0;
+  if(e.lad){if(dir>0){const n=LAD.find(v=>v>kg+1e-9);return n!=null?n:kg+2}const p=LAD.slice().reverse().find(v=>v<kg-1e-9);return p!=null?p:0}
+  return Math.max(0,kg+dir*(e.step||5))}
+const stepTxt=e=>e.lad?'+1kg (4kg부터 +2)':e.rev?'보조 −'+(e.step||5)+'kg':e.bw?'벨트 +'+(e.step||5)+'kg':'+'+(e.step||5)+'kg';
+const lastTxt=e=>e.c?'마지막 세트도 1~2개 남기기':e.lad?'마지막 세트는 한계까지 + 반 동작 5회':'마지막 세트는 한계까지';
 const other=d=>d==='U'?'L':'U';
-function restSec(r){if(/바로/.test(r))return 0;let m=r.match(/(\d+)\s*~\s*(\d+)\s*분/);if(m)return Math.round((+m[1]+ +m[2])/2*60);m=r.match(/(\d+)\s*분/);if(m)return +m[1]*60;m=r.match(/(\d+)\s*초/);return m?+m[1]:60}
+function restSec(r){r=String(r);if(/바로/.test(r))return 0;const sc=(n,u)=>u==='분'?n*60:n;
+  let m=r.match(/([\d.]+)\s*(분|초)?\s*~\s*([\d.]+)\s*(분|초)/);if(m)return Math.round((sc(+m[1],m[2]||m[4])+sc(+m[3],m[4]))/2);
+  m=r.match(/([\d.]+)\s*(분|초)/);return m?Math.round(sc(+m[1],m[2])):60}
 const rr=s=>String(s).replace(/[–-]/g,'~');
 function range(s){const m=String(s).match(/(\d+)\s*[–-]\s*(\d+)/);return m?[+m[1],+m[2]]:[+s,+s]}
 const fmt=n=>String(Math.round(n*10)/10);
@@ -515,18 +565,28 @@ const sess=()=>jget('sess',null);
 const saveSess=s=>jset('sess',s);
 const hist=id=>jget('h:'+id,null);
 function plan(e){
-  const h=hist(e.id),[lo,hi]=range(e.reps),step=e.step||2.5;
-  if(!h||!h.sets||!h.sets.length){const m=get('w:'+e.id);return {last:m?'예전 메모: '+m:'첫 기록이에요',next:'가볍게 시작해서 '+rr(e.reps)+'회 되는 무게 찾기',kg:'',r:lo,up:false}}
-  const maxKg=Math.max(...h.sets.map(x=>+x.kg||0)),top=h.sets.every(x=>+x.r>=hi);
-  return {ls:h.sets.map(x=>(x.kg===''?'–':x.kg)+'×'+x.r),
-    next:top&&maxKg>0?fmt(maxKg+step)+'kg로 올리고 '+lo+'회 이상':(maxKg>0?maxKg+'kg 유지, 세트마다 1회 더 (목표 '+hi+'회)':'같은 무게로 1회 더'),
-    kg:top&&maxKg>0?fmt(maxKg+step):(maxKg>0?String(maxKg):''),r:top?lo:Math.min(hi,(+h.sets[0].r||lo)+1),up:top&&maxKg>0,h};
+  const h=hist(e.id),[lo,hi]=range(e.reps);
+  if(!h||!h.sets||!h.sets.length){const m=get('w:'+e.id);
+    return {last:m?'예전 메모: '+m:'첫 기록이에요',next:e.bw?'맨몸으로 '+rr(e.reps)+'회, kg 칸은 비워 두기':e.rev?rr(e.reps)+'회 되는 보조 무게 찾기':'가볍게 시작해서 '+rr(e.reps)+'회 되는 무게 찾기',kg:'',r:lo,up:false}}
+  const ks=h.sets.map(x=>+x.kg||0),maxKg=Math.max(...ks),minKg=Math.min(...ks),top=h.sets.every(x=>+x.r>=hi);
+  let kg,next,up=false;
+  if(e.rev){
+    if(top&&minKg>0){kg=fmt(bump(e,minKg,-1));up=true;next=+kg>0?'보조 '+kg+'kg로 줄이고 '+lo+'회 이상':'보조 없이 돼요 → 턱걸이로 바꾸기'}
+    else{kg=minKg>0?String(minKg):'';next=minKg>0?'보조 '+minKg+'kg 유지, 세트마다 1회 더 (목표 '+hi+'회)':'같은 보조로 1회 더'}
+  }else if(e.bw){
+    if(top){kg=fmt(bump(e,maxKg,1));up=true;next='벨트에 '+kg+'kg 달고 '+lo+'회 이상'}
+    else{kg=maxKg>0?String(maxKg):'';next=(maxKg>0?'벨트 '+maxKg+'kg 유지':'맨몸 그대로')+', 세트마다 1회 더 (목표 '+hi+'회)'}
+  }else if(top&&maxKg>0){kg=fmt(bump(e,maxKg,1));up=true;next=kg+'kg로 올리고 '+lo+'회 이상'}
+  else{kg=maxKg>0?String(maxKg):'';next=maxKg>0?maxKg+'kg 유지, 세트마다 1회 더 (목표 '+hi+'회)':'같은 무게로 1회 더'}
+  return {ls:h.sets.map(x=>(x.kg===''?'–':x.kg)+'×'+x.r),next,kg,r:up?lo:Math.min(hi,(+h.sets[0].r||lo)+1),up,h};
 }
+function mkSets(e){const p=plan(e),hi=range(e.reps)[1];
+  return Array.from({length:e.sets},(_,i)=>{const hs=p.h&&p.h.sets[Math.min(i,p.h.sets.length-1)];
+    return {kg:p.kg!==''?p.kg:(hs?hs.kg:''),r:p.up?p.r:(hs?Math.min(hi,(+hs.r||p.r)+(+hs.r>=hi?0:1)):p.r),ok:false}})}
 function startSession(d){
-  const ids=list(d).map(e=>e.id),sets={};
-  ids.forEach(id=>{const e=ALL[id],p=plan(e);sets[id]=Array.from({length:e.sets},(_,i)=>{const hs=p.h&&p.h.sets[Math.min(i,p.h.sets.length-1)];
-    return {kg:p.kg!==''?p.kg:(hs?hs.kg:''),r:p.up?p.r:(hs?Math.min(range(e.reps)[1],(+hs.r||p.r)+(+hs.r>=range(e.reps)[1]?0:1)):p.r),ok:false}})});
-  const s={d,t0:Date.now(),i:0,ids,sets,restEnd:null,restDur:0,restFor:null};
+  const ls=list(d),ids=ls.map(e=>e.id),sets={},ov={},slots=ls.map(e=>e.slot);
+  ls.forEach(e=>{sets[e.id]=mkSets(e);if(e.ov)ov[e.id]=e.ov});
+  const s={d,t0:Date.now(),i:0,ids,sets,ov,slots,restEnd:null,restDur:0,restFor:null};
   saveSess(s);wake(true);return s;
 }
 const exDone=(s,id)=>s.sets[id].every(x=>x.ok);
@@ -598,16 +658,15 @@ function renderPicker(){
   const nd=nextDay();let h='<header class="lt"><div><h1>운동 고르기</h1><div class="sub">다음 차례는 '+DAYS[nd].ko+'</div></div></header>';
   (nd==='U'?['U','L']:['L','U']).forEach(d=>{const X=DAYS[d],ls=list(d);
     h+='<div class="pick"><div class="ph"><b>'+X.code+'</b><div class="ko">'+X.ko+'</div><div class="meta"><span>'+ls.length+'종목</span><span>'+totalSets(d)+'세트</span><span>약 '+minutes(d)+'분</span>'+(d===nd?'<span>다음 차례</span>':'')+'</div></div><ol>'+
-      ls.map(e=>'<li><span class="ti">'+thumb(e)+'</span><div><b>'+e.n+(e.ss?' <span class="chip" style="padding:1px 6px">슈퍼세트 '+e.ss+'</span>':'')+'</b><small>'+e.m.split(' · ')[0]+'</small></div><em class="num">'+e.sets+'×'+rr(e.reps)+'</em></li>').join('')+
+      ls.map(e=>'<li><span class="ti">'+thumb(e)+'</span><div><b>'+e.n+'</b><small>'+e.m.split(' · ')[0]+(e.slot?' · 대체 '+(SLOT[e.slot].ids.length-1):'')+'</small></div><em class="num">'+e.sets+'×'+rr(e.reps)+'</em></li>').join('')+
       '</ol><button class="cta go" type="button" data-act="start" data-d="'+d+'" style="--d1:'+X.c[0]+'">'+IC.play+X.ko+' 시작</button></div>'});
   $('tab-work').innerHTML=h;
 }
-function partner(s,i){const e=ALL[s.ids[i]];if(!e.ss)return -1;for(let k=0;k<s.ids.length;k++)if(k!==i&&ALL[s.ids[k]].ss===e.ss)return k;return -1}
 function renderWork(){
   const s=sess();
   if(!s){document.documentElement.style.removeProperty('--a1');document.documentElement.style.removeProperty('--a2');renderPicker();return}
   const D=DAYS[s.d];document.documentElement.style.setProperty('--a1',D.c[0]);document.documentElement.style.setProperty('--a2',D.c[1]);
-  const i=Math.max(0,Math.min(s.i,s.ids.length-1)),id=s.ids[i],e=ALL[id],rows=s.sets[id],p=plan(e),pi=partner(s,i);
+  const i=Math.max(0,Math.min(s.i,s.ids.length-1)),id=s.ids[i],e=SE(s,id),rows=s.sets[id],p=plan(e);
   const pz=!!s.pausedAt;
   let h='<div class="shead"><div class="top"><div class="who"><small><span class="dot'+(pz?' off':'')+'"></span>'+D.ko+' '+(pz?'일시정지':'진행 중')+'</small><span class="elapsed num">'+clock(elapsedMs(s))+'</span></div>'+
     '<button class="icb" type="button" data-act="'+(pz?'resume':'pause')+'" aria-label="'+(pz?'이어하기':'일시정지')+'">'+(pz?IC.play:IC.pause)+'</button>'+
@@ -615,18 +674,17 @@ function renderWork(){
     '<button class="finbtn" type="button" data-act="finish">완료</button></div>'+
     '<div class="segs">'+s.ids.map((x,k)=>'<button type="button" data-act="jump" data-k="'+k+'" class="'+(exDone(s,x)?'dn ':'')+(k===i?'cur':'')+'" aria-label="'+ALL[x].n+'"></button>').join('')+'</div></div>';
   if(pz)h+='<div class="paused"><span>일시정지 중이에요<br>시간과 휴식 타이머가 멈췄어요</span><button type="button" data-act="resume">이어하기</button></div>';
-  h+='<div class="exh"><div class="c">운동 '+(i+1)+' / '+s.ids.length+(e.ss?'<em>슈퍼세트 '+e.ss+'</em>':'')+'</div><div class="arrows">'+
+  h+='<div class="exh"><div class="c">운동 '+(i+1)+' / '+s.ids.length+'</div><div class="arrows">'+
      '<button type="button" data-act="prev"'+(i===0?' disabled':'')+' aria-label="이전 운동">'+IC.left+'</button><button type="button" data-act="sheet-list" aria-label="운동 목록">'+IC.list+'</button><button type="button" data-act="next"'+(i===s.ids.length-1?' disabled':'')+' aria-label="다음 운동">'+IC.right+'</button></div></div>';
-  h+='<h1 class="extitle">'+e.n+'</h1><div class="chips"><span class="chip m m-'+MUS[e.mus]+'">'+e.mus+'</span><span class="chip">'+e.tag+'</span><span class="chip '+(e.w==='ok'?'ok':'warn')+'">손목 '+(e.w==='ok'?'OK':'주의')+'</span></div>';
-  if(pi>=0)h+='<div class="ssn"><span>슈퍼세트 짝 <b>'+ALL[s.ids[pi]].n+'</b><small>'+(e.rest.indexOf('바로')>=0?'체크하면 바로 짝으로 넘어가요':'체크하면 60초 쉬고 짝으로')+'</small></span></div>';
-  h+='<div class="mach"><div class="mimg">'+thumb(e)+'</div><div><div class="n">'+e.m+'</div><div class="g"><span>목표 <b class="num">'+e.sets+'×'+rr(e.reps)+'</b></span><span>휴식 <b>'+e.rest+'</b></span></div></div></div>';
+  h+='<h1 class="extitle">'+e.n+'</h1><div class="chips"><span class="chip m m-'+MUS[e.mus]+'">'+e.mus+'</span><span class="chip">'+e.tag+'</span><span class="chip '+(e.w==='ok'?'ok':'warn')+'">손목 '+(e.w==='ok'?'OK':'주의')+'</span>'+(s.slots&&s.slots[i]?'<button type="button" class="chip swapb" data-act="swap">'+IC.swap+'기구 바꾸기</button>':'')+'</div>'+(e.note?'<div class="xnote">'+e.note+'</div>':'');
+  h+='<div class="mach"><div class="mimg">'+thumb(e)+'</div><div><div class="n">'+e.m+'</div><div class="g"><span>목표 <b class="num">'+e.sets+'×'+rr(e.reps)+'</b></span><span>휴식 <b>'+e.rest+'</b></span><span>한 칸 <b>'+stepTxt(e)+'</b></span></div></div></div>';
   h+='<div class="ln"><div><span>지난번</span>'+(p.ls?'<p class="cells">'+p.ls.map(x=>'<span class="num">'+esc(x)+'</span>').join('')+'</p>':'<p>'+esc(p.last)+'</p>')+'</div><div class="nx"><span>목표</span><p>'+esc(p.next)+'</p></div></div>';
-  h+='<div class="sets"><div class="shd"><span>세트</span><span>kg</span><span>회</span><span></span></div>'+rows.map((r,k)=>{
+  h+='<div class="sets"><div class="shd"><span>세트</span><span>'+(e.rev?'보조 kg':e.bw?'추가 kg':'kg')+'</span><span>회</span><span></span></div>'+rows.map((r,k)=>{
       const hs=p.h&&p.h.sets[k];
-      return '<div class="srow'+(r.ok?' ok':'')+'"><div class="sn"><b>'+(k+1)+'</b><small class="num">'+(hs?(hs.kg===''?'–':hs.kg)+'×'+hs.r:'–')+'</small></div>'+
-        '<div class="stp"><button type="button" data-act="kg-" data-k="'+k+'">−</button><input class="num" inputmode="decimal" data-in="kg" data-k="'+k+'" value="'+esc(r.kg)+'" placeholder="0" aria-label="'+(k+1)+'세트 무게(kg)"><button type="button" data-act="kg+" data-k="'+k+'">+</button></div>'+
+      return '<div class="srow'+(r.ok?' ok':'')+(k===rows.length-1?' last':'')+'"><div class="sn"><b>'+(k+1)+'</b><small class="num">'+(hs?(hs.kg===''?'–':hs.kg)+'×'+hs.r:'–')+'</small></div>'+
+        '<div class="stp"><button type="button" data-act="kg-" data-k="'+k+'">−</button><input class="num" inputmode="decimal" data-in="kg" data-k="'+k+'" value="'+esc(r.kg)+'" placeholder="'+(e.bw?'맨몸':'0')+'" aria-label="'+(k+1)+'세트 무게(kg)"><button type="button" data-act="kg+" data-k="'+k+'">+</button></div>'+
         '<div class="stp"><button type="button" data-act="r-" data-k="'+k+'">−</button><input class="num" inputmode="numeric" data-in="r" data-k="'+k+'" value="'+esc(r.r)+'" aria-label="'+(k+1)+'세트 횟수"><button type="button" data-act="r+" data-k="'+k+'">+</button></div>'+
-        '<button class="chk" type="button" data-act="chk" data-k="'+k+'" aria-label="'+(k+1)+'세트 완료">'+IC.check+'</button></div>'}).join('')+
+        '<button class="chk" type="button" data-act="chk" data-k="'+k+'" aria-label="'+(k+1)+'세트 완료">'+IC.check+'</button></div>'+(k===rows.length-1?'<div class="lastx">'+lastTxt(e)+'</div>':'')}).join('')+
      '<div class="setops"><button type="button" data-act="addset">+ 세트 추가</button><button type="button" data-act="delset">− 세트 빼기</button></div></div>';
   if(e.pain){const v=wget(THIS,'p2');let c='';for(let k=0;k<=10;k++)c+='<button type="button" class="pc '+pcls(k)+(v===k?' on':'')+'" data-pk="p2" data-m="'+iso(THIS)+'" data-v="'+k+'">'+k+'</button>';
     h+='<div class="pain"><b>오늘 손목 통증 0~10</b><span class="small">이번 주 기록으로 저장돼요</span><div class="pcs">'+c+'</div></div>'}
@@ -649,28 +707,28 @@ function editor(m){const k=iso(m);
   return '<div class="wkrow"><b>상체</b><span class="wdots" style="--dc:var(--dU)">'+wdots('U',m,wc('U',m))+'</span></div>'+
     '<div class="wkrow"><b>하체</b><span class="wdots" style="--dc:var(--dL)">'+wdots('L',m,wc('L',m))+'</span></div>'+
     painRow('p1','일상 짚기 통증','의자 짚고 일어날 때, 주 1번',m)+
-    painRow('p2',lv()===2?'미는 머신 통증 (인클라인 프레스)':'체스트프레스 테스트 통증','운동 중 카드에서 눌러도 여기로 저장돼요',m)+
+    painRow('p2','미는 머신 통증 (인클라인 프레스)','운동 중 카드에서 눌러도 여기로 저장돼요',m)+
     '<div class="body2"><label>몸무게<input data-wk="'+k+'" data-k="kg" inputmode="decimal" value="'+q(wget(m,'kg'))+'" placeholder="kg"></label><label>허리<input data-wk="'+k+'" data-k="waist" inputmode="decimal" value="'+q(wget(m,'waist'))+'" placeholder="cm"></label></div>'+
     '<label class="wmemo">메모<input data-wk="'+k+'" data-k="memo" value="'+q(wget(m,'memo'))+'" placeholder="예: 하이 로우 50kg 12회 달성"></label>'}
 function summ(m){const a=['상체 '+wc('U',m)+'회','하체 '+wc('L',m)+'회'],p1=wget(m,'p1'),pp=wget(m,'p2'),kg=wget(m,'kg');if(p1!=null)a.push('짚기 '+p1);if(pp!=null)a.push('통증 '+pp);if(kg)a.push(esc(kg)+'kg');return a.map(x=>'<span>'+x+'</span>').join('')}
 function renderLog(){
-  const n=weekNo(THIS),c=lvCheck(),l3=lv3Check(),L=log();
+  const n=weekNo(THIS),c=wrCheck(),L=log();
   let h='<header class="lt"><div><h1>기록</h1><div class="sub">'+n+'주차 ('+md(THIS)+' ~ '+md(addD(THIS,6))+')</div></div></header>';
   h+='<div class="card"><div class="row"><div class="lbl">이번 주 체크</div><div class="small">'+n+'주차</div></div>'+editor(THIS)+'</div>';
-  if(lv()===1){
-    h+='<div class="card"><div class="lvnow"><b>LV.1</b><span>미는 운동은 테스트만</span></div>'+
-      '<div class="cond"><i class="'+(c.c1?'y':'')+'" role="img" aria-label="'+(c.c1?'충족':'아직')+'">'+(c.c1?IC.check:'')+'</i><div>일상 짚기 통증 2 이하<small>'+(c.p1==null?'아직 기록 없음':c.p1w+' '+c.p1+'점')+'</small></div></div>'+
-      '<div class="cond"><i class="'+(c.c2?'y':'')+'" role="img" aria-label="'+(c.c2?'충족':'아직')+'">'+(c.c2?IC.check:'')+'</i><div>테스트 통증 2주 연속 2 이하<small>'+(c.pr[0]==null&&c.pr[1]==null?'아직 기록 없음':'최근 2주 '+pz2(c.pr))+'</small></div></div>'+
-      '<button class="bigbtn" type="button" data-act="lvup">'+(c.ok?'LV.2로 올리기 (조건 충족)':'LV.2로 올리기 (내 판단)')+'</button></div>';
+  if(wr()){
+    h+='<div class="card"><div class="lvnow"><b>손목</b><span>대체 루틴, '+c.w+'주째</span></div>'+
+      '<div class="cond"><i class="'+(c.ok?'y':'')+'" role="img" aria-label="'+(c.ok?'충족':'아직')+'">'+(c.ok?IC.check:'')+'</i><div>기본 루틴 복귀: 미는 머신 통증 2주 연속 2 이하<small>'+(c.pr[0]==null&&c.pr[1]==null?'아직 기록 없음':'최근 2주 '+pz2(c.pr))+'</small></div></div>'+
+      '<button class="bigbtn" type="button" data-act="wrup">'+(c.ok?'기본 루틴으로 (조건 충족)':'기본 루틴으로 (내 판단)')+'</button></div>';
   }else{
-    h+='<div class="card"><div class="lvnow"><b>LV.2</b><span>미는 머신 포함, '+l3.w+'주째</span></div>'+
-      '<div class="cond"><i class="'+(l3.ok?'y':'')+'" role="img" aria-label="'+(l3.ok?'충족':'아직')+'">'+(l3.ok?IC.check:'')+'</i><div>LV.3 바벨 복귀 조건: 3주째 + 미는 머신 통증 2주 연속 2 이하<small>'+(l3.ok?'가이드의 단계 안내대로 빈 봉부터':'최근 2주 '+pz2(c.pr))+'</small></div></div>'+
-      '<button class="ghost" type="button" data-act="lvdown">다시 아프면 LV.1로 내리기</button></div>';
+    h+='<div class="card"><div class="lvnow"><b>기본</b><span>손목 완치 기준 루틴</span></div>'+
+      '<p class="small" style="margin:8px 0 0">미는 운동에서 통증 3 넘는 날이 이어지면 대체 루틴으로 바꿔요. 숄더프레스를 빼고 인클라인은 가볍게 3세트, 레터럴은 5세트.</p>'+
+      '<button class="ghost" type="button" data-act="wrdown">손목이 다시 아프면: 대체 루틴으로</button></div>';
   }
   const recent=L.slice().reverse().slice(0,12);
   h+='<div class="sec"><h2>최근 운동</h2><span>누적 '+L.length+'회</span></div><div class="card" style="padding:6px 14px">'+(recent.length?'<ul class="hlist">'+recent.map(x=>{const d=new Date(x.t);
     return '<li><div class="hdate"><b>'+d.getDate()+'</b><span>'+(d.getMonth()+1)+'월 '+WD[d.getDay()]+'</span></div><div class="t"><b><span class="dayc '+x.d+'">'+DAYS[x.d].code+'</span> '+DAYS[x.d].ko+'</b><small class="kv">'+(x.sets!=null?'<span>'+x.sets+'세트</span><span>'+(x.vol||0).toLocaleString()+'kg</span><span>'+(x.dur||0)+'분</span>':'<span>운동 완료 체크</span>')+'</small></div>'+(x.prs?'<span class="prb">PR '+x.prs+'</span>':'')+'</li>'}).join('')+'</ul>':'<p class="small" style="padding:10px 0">아직 없어요. 운동을 끝내고 "완료"를 누르면 쌓여요.</p>')+'</div>';
-  const ex=[...list('U'),...L_EX];
+  const rid={},seen={},ex=[];[...list('U'),...list('L')].forEach(e=>rid[e.id]=1);
+  [...list('U'),...list('L'),...EX].forEach(e=>{if(seen[e.id]||(!rid[e.id]&&!get('pr:'+e.id)&&!hist(e.id)))return;seen[e.id]=1;ex.push(e)});
   h+='<details class="acc"><summary>종목별 최고 기록 <small>'+ex.filter(e=>get('pr:'+e.id)).length+'종목</small></summary><div class="in">'+ex.map(e=>{const pr=get('pr:'+e.id),hh=hist(e.id);
     return '<div class="prl"><div>'+e.n+'<small class="kv">'+(hh?'<span>지난번</span>'+hh.sets.map(x=>'<span class="num">'+esc((x.kg===''?'–':x.kg)+'×'+x.r)+'</span>').join(''):'<span>기록 없음</span>')+'</small></div><b class="num">'+(pr?pr+'kg':'–')+'</b></div>'}).join('')+'</div></details>';
   let past='';for(let m=addD(THIS,-7),k=0;m>=startMon()&&k<20;m=addD(m,-7),k++)past+='<details class="acc" data-wk-open="'+iso(m)+'"><summary><span><b>'+weekNo(m)+'주차</b> <span class="small">'+md(m)+' ~ '+md(addD(m,6))+'</span><small class="kv">'+summ(m)+'</small></span></summary><div class="in">'+editor(m)+'</div></details>';
@@ -689,32 +747,37 @@ function renderLog(){
 
 /* ---------- 가이드 ---------- */
 function renderGuide(){
-  const gl=d=>'<ul class="gl">'+list(d).map(e=>'<li><span class="ti">'+thumb(e)+'</span><span>'+e.n+(e.ss?' <span class="small">슈퍼세트 '+e.ss+'</span>':'')+'</span><em class="num kv"><span>'+e.sets+'×'+rr(e.reps)+'</span><span>'+e.rest+'</span></em></li>').join('')+'</ul>';
+  const gl=d=>'<ul class="gl">'+list(d).map(e=>'<li><span class="ti">'+thumb(e)+'</span><span>'+e.n+(e.slot?' <span class="small">대체 '+(SLOT[e.slot].ids.length-1)+'</span>':'')+'</span><em class="num kv"><span>'+e.sets+'×'+rr(e.reps)+'</span><span>'+e.rest+'</span></em></li>').join('')+'</ul>';
   const vol=(n,c,v)=>'<div class="vol m-'+c+'"><span>'+n+'</span><div class="vtrack"><i style="width:'+Math.min(100,v*5)+'%"></i></div><em>'+v+'</em></div>';
   let h='<header class="lt"><div><h1>가이드</h1><div class="sub">짐박스 건대입구점, 상하체 주 2회</div></div></header>';
   h+='<details class="acc" open><summary>상체 루틴 <small>'+list('U').length+'종목 '+totalSets('U')+'세트</small></summary><div class="in">'+gl('U')+'</div></details>';
-  h+='<details class="acc"><summary>하체 루틴 <small>'+L_EX.length+'종목 '+totalSets('L')+'세트</small></summary><div class="in">'+gl('L')+'</div></details>';
+  h+='<details class="acc"><summary>하체 루틴 <small>'+list('L').length+'종목 '+totalSets('L')+'세트</small></summary><div class="in">'+gl('L')+'</div></details>';
   h+='<details class="acc"><summary>왜 같은 루틴을 주 2번</summary><div class="in">'+
      '<div class="why"><b>01</b><p><strong>모든 부위 주 2회</strong>부위마다 주당 세트 수가 고르게 채워져요.</p></div>'+
      '<div class="why"><b>02</b><p><strong>지난번 기록 이기기</strong>같은 종목이라 지난번 기록과 비교해서 "1회 더, 한 칸 더"가 바로 보여요.</p></div>'+
-     '<div class="why"><b>03</b><p><strong>바꾸는 건 6~8주마다</strong>기록이 2주 넘게 그대로인 종목만 같은 부위 다른 기구로.</p></div></div></details>';
-  h+='<details class="acc"><summary>부위별 주당 세트 <small>권장 10~20</small></summary><div class="in">'+vol('등','lime',14)+vol('가슴','mag',18)+vol('어깨 측면','cyan',10)+vol('어깨 전면','cyan',6)+vol('어깨 후면','cyan',6)+vol('이두','vio',6)+vol('삼두','vio',6)+vol('허벅지 앞','org',20)+vol('햄스트링','org',8)+vol('엉덩이','org',6)+vol('종아리','org',8)+vol('복근','yel',6)+
-     '<p class="small" style="margin:6px 0 0">점선 오른쪽이 주 10~20세트. 팔·후면·엉덩이는 직접 세트만 센 숫자라 실제 자극은 더 많아요.</p></div></details>';
+     '<div class="why"><b>03</b><p><strong>바꾸는 건 6~8주마다</strong>기록이 2주 넘게 그대로인 종목만 같은 부위 다른 기구로.</p></div>'+
+     '<div class="why"><b>04</b><p><strong>기구가 차 있으면 바꾸기</strong>운동 화면의 "기구 바꾸기"로 대체 기구를 골라요. 기본은 오늘만이고, 무게·세트·기록은 기구마다 따로예요.</p></div></div></details>';
+  h+='<details class="acc"><summary>부위별 주당 세트 <small>권장 10~20</small></summary><div class="in">'+vol('등','lime',14)+vol('가슴','mag',14)+vol('어깨 측면','cyan',14)+vol('어깨 전면','cyan',6)+vol('어깨 후면','cyan',6)+vol('이두','vio',6)+vol('삼두','vio',6)+vol('허벅지 앞','org',14)+vol('햄스트링','org',12)+vol('엉덩이','org',6)+vol('종아리','org',8)+vol('복근','yel',6)+
+     '<p class="small" style="margin:6px 0 0">기본 루틴 기준, 점선 오른쪽이 주 10~20세트. 어깨 측면은 하체날 레터럴 포함. 팔·후면·엉덩이는 직접 세트만 센 숫자라(엉덩이는 RDL만) 실제 자극은 더 많아요.</p></div></details>';
   h+='<details class="acc"><summary>몸 만들기 3원칙</summary><div class="in">'+
-     '<div class="why"><b>01</b><p><strong>점진 과부하</strong>모든 세트에서 횟수 윗숫자를 채우면 다음엔 무게를 한 칸 올려요. 앱이 목표 칸에 알려 주고 다음 운동 때 미리 채워 둬요.</p></div>'+
+     '<div class="why"><b>01</b><p><strong>점진 과부하</strong>모든 세트에서 횟수 윗숫자를 채우면 다음엔 무게를 한 칸 올려요. 한 칸 = 핀 머신 +5kg, 원판 머신 +10kg(양쪽 합계로 적기), 레터럴 덤벨은 4kg까지 +1kg 그 뒤 +2kg. 앱이 목표 칸에 알려 주고 다음 운동 때 미리 채워 둬요.</p></div>'+
      '<div class="why"><b>02</b><p><strong>단백질</strong>하루 몸무게 × 1.6~2g. 70kg면 110~140g.</p></div>'+
      '<div class="why"><b>03</b><p><strong>체지방</strong>복근·어깨 라인은 체지방이 낮아야 보여요. 기록 탭에 몸무게·허리를 주 1회.</p></div></div></details>';
+  h+='<details class="acc"><summary>세트 강도</summary><div class="in">'+
+     '<div class="why"><b>01</b><p><strong>실제로 한 횟수 적기</strong>미리 채워진 숫자에 체크만 하지 말고 한 만큼 고치기. 그래야 무게 올리기 추천이 맞아요.</p></div>'+
+     '<div class="why"><b>02</b><p><strong>마지막 세트</strong>고립 종목은 한계까지(레터럴은 반 동작 5회 더). 인클라인·숄더프레스·V스쿼트·RDL은 1~2개 남기고 멈추기. 운동 화면 마지막 세트 밑에 나와요.</p></div>'+
+     '<div class="why"><b>03</b><p><strong>1세트가 윗숫자를 넘어도 계속</strong>17 · 15 · 14 · 13처럼 넘쳐도 괜찮아요. 뒤 세트 전엔 30초~1분 더 쉬면 다 같이 윗숫자에 빨리 닿아요.</p></div>'+
+     '<div class="why"><b>04</b><p><strong>2~3주 뒤 피로 점검</strong>리어델트·컬·삼두 횟수가 2주 연속 제자리거나 떨어지면, 4세트 종목(랫풀다운·인클라인·레터럴) 중 1~2개를 3세트로.</p></div></div></details>';
   h+='<details class="acc"><summary>손목 지키기</summary><div class="in"><div class="fig"><svg viewBox="-6 0 342 140" role="img" aria-label="손목 일자와 꺾인 자세"><style>.sk{fill:#f2c9a5;stroke:#b98361;stroke-width:1.6}.br{fill:#4b5563}.gd{stroke:#15803d;stroke-width:2;stroke-dasharray:5 4;fill:none}.tx{font:700 13px -apple-system,"Malgun Gothic",sans-serif;fill:#1d1d1f}.ts{font:12px -apple-system,"Malgun Gothic",sans-serif;fill:#6b6b70}.ar{stroke:#b91c1c;stroke-width:2.4;fill:none;stroke-linecap:round}</style>'+
      '<circle cx="20" cy="20" r="12" fill="#15803d"/><text x="20" y="25" text-anchor="middle" style="font:700 14px sans-serif;fill:#fff">O</text><rect x="8" y="56" width="88" height="26" rx="13" class="sk"/><rect x="106" y="32" width="11" height="76" rx="5.5" class="br"/><rect x="92" y="51" width="36" height="36" rx="11" class="sk"/><line x1="6" y1="69" x2="152" y2="69" class="gd"/><text x="80" y="122" text-anchor="middle" class="tx">손목 일자</text><text x="80" y="135" text-anchor="middle" class="ts">세로 손잡이, 팔뚝과 일자</text>'+
      '<g transform="translate(170,0)"><circle cx="20" cy="20" r="12" fill="#b91c1c"/><text x="20" y="25" text-anchor="middle" style="font:700 14px sans-serif;fill:#fff">X</text><rect x="8" y="74" width="88" height="26" rx="13" class="sk"/><rect x="86" y="75" width="46" height="24" rx="10" class="sk" transform="rotate(-62 92 87)"/><circle cx="116" cy="80" r="9" class="br"/><path d="M152 80h-20m7-6-7 6 7 6" class="ar"/><path d="M84 62l5 6 4-8 3 9 6-5" class="ar"/><text x="80" y="122" text-anchor="middle" class="tx">손등 쪽 꺾임</text><text x="80" y="135" text-anchor="middle" class="ts">통증 오는 자세, 피하기</text></g></svg></div>'+
      '<ul class="wl"><li><b>통증 3 이하에서만.</b> 넘으면 그 세트에서 멈추기.</li><li><b>손목 일자.</b> 손바닥이 마주 보는 손잡이가 있으면 그걸로.</li><li><b>손 짚기 금지.</b> 푸시업·손바닥 플랭크·딥스·짚고 일어나기.</li><li><b>원판은 양손으로</b> 몸에 붙여 들기.</li><li><b>리스트랩</b>은 미는 머신 보조로 OK. 당기기에서 시큰하면 <b>리프팅 스트랩</b>.</li></ul></div></details>';
-  h+='<details class="acc"><summary>단계 (LV) <small>지금 LV.'+lv()+'</small></summary><div class="in">'+
-     '<div class="lvc m-org"><div class="t">LV.2 기본</div><h4>미는 머신 포함</h4><ul><li>인클라인 프레스 3세트 + 숄더프레스 3세트</li><li>미는 중 통증 3 넘으면 그 세트에서 멈추기</li><li>무게는 한 주에 5~10%씩</li></ul></div>'+
-     '<div class="lvc m-lime"><div class="t">LV.1 다시 아플 때만</div><h4>기록 탭에서 내리기</h4><ul><li>미는 운동은 체스트프레스 빈 무게 2세트 테스트만</li><li>괜찮아지면 같은 곳에서 다시 올리기</li></ul></div>'+
-     '<div class="lvc m-cyan"><div class="t">LV.3 바벨 복귀</div><h4>LV.2 3주째 + 미는 머신 통증 2주 연속 2 이하</h4><ul><li>빈 봉부터, 다치기 전 무게의 50%에서 주마다 10%씩</li><li>하프랙 세이프티 바를 가슴보다 조금 낮게</li><li><b>엄지로 바를 감싸 쥐기</b></li></ul>'+
-     '<div class="two"><div class="ph2"><img src="'+IMG.us_rack+'" alt="하프랙" referrerpolicy="no-referrer" loading="lazy"></div><div class="ph2"><img src="'+IMG.hs_bench+'" alt="올림픽 벤치" referrerpolicy="no-referrer" loading="lazy"></div></div></div></div></details>';
+  h+='<details class="acc"><summary>손목 단계 <small>지금 '+(wr()?'대체 루틴':'기본')+'</small></summary><div class="in">'+
+     '<div class="lvc m-org"><div class="t">기본</div><h4>손목 완치 기준</h4><ul><li>인클라인 4세트 + 숄더프레스 3세트</li><li>미는 중 통증 3 넘으면 그 세트에서 멈추기</li><li>바벨 인클라인은 인클라인 자리의 대체로 (엄지로 바를 감싸 쥐기)</li></ul></div>'+
+     '<div class="lvc m-lime"><div class="t">다시 아플 때</div><h4>기록 탭에서 대체 루틴으로</h4><ul><li>인클라인 3×8~15, 평소보다 가볍게</li><li>숄더프레스 빼기 (머리 위로 밀 때 손목 부담이 제일 커요)</li><li>레터럴 5세트로 측면 몫 채우기</li><li>하체와 당기는 운동은 그대로</li></ul></div>'+
+     '<div class="lvc m-cyan"><div class="t">돌아오기</div><h4>미는 머신 통증 2주 연속 2 이하</h4><ul><li>기록 탭에서 "기본 루틴으로"</li><li>통증은 인클라인 화면이나 기록 탭에서 주 1번</li></ul></div></div></details>';
   h+='<div class="card danger"><h3>이럴 땐 병원 다시</h3><ul><li>다친 지 6주가 넘었는데 짚을 때 통증이 그대로이거나 더 심해짐</li><li>붓기·열감이 다시 생기거나 손가락이 저림</li><li>손목에서 딸깍 소리가 나면서 힘이 쭉 빠짐</li><li>엄지 쪽 손목의 오목한 곳을 누르면 아픔</li></ul><p class="small">이 루틴은 진단이 아니에요.</p></div>';
-  h+='<footer>기구 사진: 짐박스 건대입구점 기구 데이터(2026-12-01). 자세 사진: free-exercise-db(퍼블릭 도메인). 화면 구성 참고: GymMane·openGym·Liftosaur·Flex(깃허브 오픈소스 운동 앱).</footer>';
+  h+='<footer>기구 사진: 짐박스 건대입구점 기구 데이터(2026-12-01, 12-16 추가). 자세 사진: free-exercise-db(퍼블릭 도메인). 화면 구성 참고: GymMane·openGym·Liftosaur·Flex(깃허브 오픈소스 운동 앱).</footer>';
   $('tab-guide').innerHTML=h;
 }
 
@@ -722,10 +785,17 @@ function renderGuide(){
 function openSheet(html){$('sheet').innerHTML='<div class="grab"></div>'+html;$('sheet').hidden=false;$('scrim').hidden=false}
 function closeSheet(){$('sheet').hidden=true;$('scrim').hidden=true}
 function listSheet(){const s=sess();if(!s)return;
-  openSheet('<h2>운동 목록</h2><ul class="sl">'+s.ids.map((id,k)=>{const e=ALL[id],dn=s.sets[id].filter(x=>x.ok).length,t=s.sets[id].length;
-    return '<li class="'+(dn===t?'dn ':'')+(k===s.i?'cur':'')+'"><button type="button" data-act="jump" data-k="'+k+'"><span class="n">'+(k+1)+'</span><span><b>'+e.n+'</b><small class="kv"><span>'+e.sets+'×'+rr(e.reps)+'</span>'+(e.ss?'<span>슈퍼세트 '+e.ss+'</span>':'')+'</small></span><em class="num">'+(dn===t?IC.check:'')+dn+'/'+t+'</em></button></li>'}).join('')+
+  openSheet('<h2>운동 목록</h2><ul class="sl">'+s.ids.map((id,k)=>{const e=SE(s,id),dn=s.sets[id].filter(x=>x.ok).length,t=s.sets[id].length;
+    return '<li class="'+(dn===t?'dn ':'')+(k===s.i?'cur':'')+'"><button type="button" data-act="jump" data-k="'+k+'"><span class="n">'+(k+1)+'</span><span><b>'+e.n+'</b><small class="kv"><span>'+e.sets+'×'+rr(e.reps)+'</span></small></span><em class="num">'+(dn===t?IC.check:'')+dn+'/'+t+'</em></button></li>'}).join('')+
     '</ul><button class="ghost" type="button" data-act="cancel">이번 운동 취소 (기록 안 남김)</button>')}
 
+let keep=false;
+function swapSheet(){const s=sess();if(!s||!s.slots)return;const k=s.slots[s.i];if(!k)return;const cur=s.ids[s.i],def=SLOT[k].ids[0],fix=slotPick(k);
+  openSheet('<h2>기구 바꾸기</h2><p class="small" style="margin:0 0 4px">'+SLOT[k].n+' 자리예요. 무게·세트·기록은 기구마다 따로예요.</p>'+
+    '<div class="tog"><span>앞으로도 계속 이걸로<small>끄면 오늘만 바꾸고, 다음엔 '+ALL[fix].n+'</small></span><button type="button" class="sw'+(keep?' on':'')+'" data-act="swap-keep" role="switch" aria-checked="'+keep+'" aria-label="앞으로도 계속 이걸로"></button></div>'+
+    '<ul class="sl alts">'+SLOT[k].ids.map(id=>{const e=RX(id,s.ov&&s.ov[cur]),p=plan(e);
+      return '<li class="'+(id===cur?'cur':'')+'"><button type="button" data-act="swap-to" data-id="'+id+'"><span class="ti">'+thumb(e)+'</span><span><b>'+e.n+'</b>'+(id===def?' <span class="tg">기본</span>':'')+(id===fix&&id!==def?' <span class="tg">고정</span>':'')+(id===cur?' <span class="tg on">지금</span>':'')+
+        '<small>'+esc(e.m)+'</small><small class="kv"><span>'+e.sets+'×'+rr(e.reps)+'</span><span>한 칸 '+stepTxt(e)+'</span><span>'+(p.ls?'지난번 '+esc(p.ls.join(' ')):'첫 기록')+'</span></small></span></button></li>'}).join('')+'</ul>')}
 function resumeS(s){s.pausedMs=(s.pausedMs||0)+(Date.now()-s.pausedAt);s.pausedAt=null;
   if(s.restLeft>0){ensureAC();s.restEnd=Date.now()+s.restLeft;scheduleBeep(s.restLeft/1000);restDoneShown=0}s.restLeft=null;wake(true)}
 function menuSheet(){const s=sess();if(!s)return;const pz=!!s.pausedAt;
@@ -746,12 +816,7 @@ function renderAll(){renderHome();renderWork();renderLog();renderGuide();tick()}
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2300)}
 
 function afterCheck(s,i,k){
-  const id=s.ids[i],e=ALL[id],pi=partner(s,i),rs=restSec(e.rest);
-  const firstOpen=j=>s.sets[s.ids[j]].findIndex(x=>!x.ok);
-  if(pi>=0){
-    if(rs===0&&firstOpen(pi)>=0){s.i=pi;return}
-    if(firstOpen(pi)>=0&&pi<i){startRest(s,e,rs,ALL[s.ids[pi]].n);s.i=pi;return}
-  }
+  const id=s.ids[i],e=SE(s,id),rs=restSec(e.rest);
   if(exDone(s,id)){
     let j=-1;for(let x=i+1;x<s.ids.length;x++)if(!exDone(s,s.ids[x])){j=x;break}
     if(j<0)for(let x=0;x<i;x++)if(!exDone(s,s.ids[x])){j=x;break}
@@ -764,8 +829,8 @@ function finish(){
   if(!done&&!confirm('체크한 세트가 없어요. 그래도 완료로 남길까요?'))return;
   if(done&&left&&!confirm('아직 '+left+'세트가 남았어요. 운동을 끝내고 기록할까요?'))return;
   const now=Date.now();let sets=0,vol=0,prs=0;
-  s.ids.forEach(id=>{const rows=s.sets[id].filter(x=>x.ok);if(!rows.length)return;sets+=rows.length;rows.forEach(x=>vol+=(+x.kg||0)*(+x.r||0));
-    jset('h:'+id,{t:now,sets:rows.map(x=>({kg:x.kg,r:x.r}))});const mk=Math.max(...rows.map(x=>+x.kg||0)),pr=+get('pr:'+id)||0;if(mk>0&&mk>pr){if(pr>0)prs++;set('pr:'+id,String(mk))}});
+  s.ids.forEach(id=>{const e=SE(s,id),rows=s.sets[id].filter(x=>x.ok);if(!rows.length)return;sets+=rows.length;if(!e.rev)rows.forEach(x=>vol+=(+x.kg||0)*(+x.r||0));
+    jset('h:'+id,{t:now,sets:rows.map(x=>({kg:x.kg,r:x.r}))});if(e.rev)return;const mk=Math.max(...rows.map(x=>+x.kg||0)),pr=+get('pr:'+id)||0;if(mk>0&&mk>pr){if(pr>0)prs++;set('pr:'+id,String(mk))}});
   const dur=Math.round(elapsedMs(s)/60000);addLog({d:s.d,t:now,sets,vol:Math.round(vol),dur,prs});
   set('sess',null);cancelBeep();wake(false);const D=DAYS[s.d];renderAll();
   openSheet('<div class="sumhero" style="--a1:'+D.c[0]+'"><div class="ck">'+IC.check+'</div><h2>'+D.ko+' 끝! 수고했어요</h2><span class="small">이번 주 '+D.ko+' '+wc(s.d,THIS)+'/2회<br>다음은 '+DAYS[other(s.d)].ko+'</span></div>'+
@@ -786,8 +851,16 @@ document.addEventListener('click',ev=>{
     case 'jump':if(!s)return;s.i=+ds.k;saveSess(s);closeSheet();renderWork();window.scrollTo(0,0);return;
     case 'prev':case 'next':if(!s)return;s.i=Math.max(0,Math.min(s.ids.length-1,s.i+(a==='next'?1:-1)));saveSess(s);renderWork();window.scrollTo(0,0);return;
     case 'sheet-list':listSheet();return;
-    case 'kg-':case 'kg+':case 'r-':case 'r+':{if(!s)return;const id=s.ids[s.i],e=ALL[id],r=s.sets[id][+ds.k],kg=a[0]==='k';
-      if(kg){r.kg=fmt(Math.max(0,(+r.kg||0)+(a==='kg+'?1:-1)*(e.step||2.5)))}else{r.r=Math.max(0,(+r.r||0)+(a==='r+'?1:-1))}
+    case 'swap':keep=false;swapSheet();return;
+    case 'swap-keep':keep=!keep;b.classList.toggle('on',keep);b.setAttribute('aria-checked',String(keep));return;
+    case 'swap-to':{if(!s||!s.slots)return;const k=s.slots[s.i];if(!k)return;const old=s.ids[s.i],id=ds.id;
+      if(id!==old){const dn=s.sets[old].filter(x=>x.ok).length;if(dn&&!confirm(ALL[old].n+'에서 체크한 '+dn+'세트는 지워져요. 바꿀까요?'))return;
+        s.ov=s.ov||{};const ov=s.ov[old];delete s.ov[old];if(ov)s.ov[id]=ov;s.ids[s.i]=id;delete s.sets[old];s.sets[id]=mkSets(SE(s,id));saveSess(s)}
+      if(keep)set('slot:'+k,id===SLOT[k].ids[0]?null:id);
+      closeSheet();renderWork();renderHome();renderGuide();window.scrollTo(0,0);
+      toast(keep?'앞으로 '+ALL[id].n+'(으)로 해요':id===old?'그대로 '+ALL[id].n:'오늘만 '+ALL[id].n+', 다음엔 '+ALL[slotPick(k)].n);return}
+    case 'kg-':case 'kg+':case 'r-':case 'r+':{if(!s)return;const id=s.ids[s.i],e=SE(s,id),r=s.sets[id][+ds.k],kg=a[0]==='k';
+      if(kg){const v=bump(e,r.kg,a==='kg+'?1:-1);r.kg=e.bw&&v<=0?'':fmt(v)}else{r.r=Math.max(0,(+r.r||0)+(a==='r+'?1:-1))}
       saveSess(s);const inp=document.querySelector('[data-in="'+(kg?'kg':'r')+'"][data-k="'+ds.k+'"]');if(inp)inp.value=kg?r.kg:r.r;return}
     case 'chk':{if(!s)return;ensureAC();if(s.pausedAt)resumeS(s);const i=s.i,id=s.ids[i],r=s.sets[id][+ds.k];r.ok=!r.ok;
       if(r.ok)afterCheck(s,i,+ds.k);saveSess(s);renderWork();tick();if(s.i!==i)window.scrollTo(0,0);return}
@@ -803,8 +876,8 @@ document.addEventListener('click',ev=>{
     case 'cancel':if(confirm('이번 운동을 기록 없이 취소할까요?')){set('sess',null);cancelBeep();wake(false);closeSheet();renderAll();show('home',true)}return;
     case 'rest-15':case 'rest+15':if(s&&s.restEnd){s.restEnd+=a==='rest+15'?15000:-15000;s.restDur=Math.max(s.restDur,Math.ceil((s.restEnd-Date.now())/1000));saveSess(s);scheduleBeep(Math.max(0,(s.restEnd-Date.now())/1000));tick()}return;
     case 'rest-skip':if(s){s.restEnd=null;saveSess(s);cancelBeep();tick()}return;
-    case 'lvup':set('lv','2');set('lv2at',iso(THIS));if(s){}renderAll();toast('LV.2: 다음 상체부터 미는 머신 포함');return;
-    case 'lvdown':if(confirm('LV.1로 내릴까요? 다음 상체부터 미는 운동은 테스트만 해요.')){set('lv','1');set('lv2at',null);renderAll()}return;
+    case 'wrup':set('wr',null);set('wrat',null);renderAll();toast('기본 루틴: 다음 상체부터 숄더프레스 포함');return;
+    case 'wrdown':if(confirm('손목 대체 루틴으로 바꿀까요? 다음 상체부터 숄더프레스를 빼고, 인클라인은 가볍게 3세트, 레터럴은 5세트로 해요.')){set('wr','1');set('wrat',iso(THIS));renderAll()}return;
     case 'tog-snd':set('snd',soundOn()?'0':'1');if(!soundOn())cancelBeep();renderLog();return;
     case 'tog-wake':set('wake',wakeOn()?'0':'1');wake(!!sess());renderLog();return;
     case 'backup':{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.indexOf(P)===0)o[k.slice(P.length)]=localStorage.getItem(k)}}catch(e){}

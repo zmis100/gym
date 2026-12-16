@@ -1,5 +1,5 @@
 /* GYM 서비스워커 — 앱 셸·자세 사진은 미리 캐시, 기구 사진은 처음 볼 때 캐시 (오프라인 지원) */
-const CACHE = 'gym-v1';
+const CACHE = 'gym-v2';
 const IMGC = 'gym-img-v1';
 const SHELL = [
   './',
@@ -8,6 +8,20 @@ const SHELL = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
+  './img/f_bbincline_0.webp',
+  './img/f_bbincline_1.webp',
+  './img/f_pulldown_0.webp',
+  './img/f_pulldown_1.webp',
+  './img/f_pullup_0.webp',
+  './img/f_pullup_1.webp',
+  './img/f_rdl_0.webp',
+  './img/f_rdl_1.webp',
+  './img/f_row_0.webp',
+  './img/f_row_1.webp',
+  './img/f_tbar_0.webp',
+  './img/f_tbar_1.webp',
+  './img/f_triext_0.webp',
+  './img/f_triext_1.webp',
   './img/f_butterfly_0.webp',
   './img/f_butterfly_1.webp',
   './img/f_calf_0.webp',
@@ -18,8 +32,6 @@ const SHELL = [
   './img/f_crunch_1.webp',
   './img/f_curl_0.webp',
   './img/f_curl_1.webp',
-  './img/f_hack_0.webp',
-  './img/f_hack_1.webp',
   './img/f_highrow_0.webp',
   './img/f_highrow_1.webp',
   './img/f_hipthrust_0.webp',
