@@ -725,6 +725,7 @@ function renderLog(){
 
 /* ---------- 가이드 ---------- */
 function renderGuide(){
+  const B=BW(),kg=+B[Object.keys(B).sort().pop()]||0;
   const gl=d=>'<ul class="gl">'+list(d).map(e=>'<li><span class="ti">'+thumb(e)+'</span><span>'+e.n+(e.slot?' <span class="small">대체 '+(SLOT[e.slot].ids.length-1)+'</span>':'')+'</span><em class="num kv"><span>'+e.sets+'×'+rr(e.reps)+'</span><span>'+e.rest+'</span></em></li>').join('')+'</ul>';
   const vol=(n,c,v)=>'<div class="vol m-'+c+'"><span>'+n+'</span><div class="vtrack"><i style="width:'+Math.min(100,v*5)+'%"></i></div><em>'+v+'</em></div>';
   let h='<header class="lt"><div><h1>가이드</h1><div class="sub">짐박스 건대입구점, 상하체 주 2회</div></div></header>';
@@ -739,7 +740,7 @@ function renderGuide(){
      '<p class="small" style="margin:6px 0 0">기본 루틴 기준, 점선 오른쪽이 주 10~20세트. 어깨 측면은 하체날 레터럴 포함. 팔·후면·엉덩이는 직접 세트만 센 숫자라(엉덩이는 RDL만) 실제 자극은 더 많아요.</p></div></details>';
   h+='<details class="acc"><summary>몸 만들기 3원칙</summary><div class="in">'+
      '<div class="why"><b>01</b><p><strong>점진 과부하</strong>모든 세트가 횟수 윗숫자에 닿거나, 지친 마지막 세트에서도 윗숫자가 나오면 다음엔 무게를 한 칸 올려요. 한 칸 = 핀 머신 +5kg, 원판 머신 +10kg(양쪽 합계로 적기), 덤벨 숄더프레스 +2kg, 레터럴 덤벨은 4kg까지 +1kg 그 뒤 +2kg. 앱이 목표 칸에 알려 주고 다음 운동 때 미리 채워 둬요.</p></div>'+
-     '<div class="why"><b>02</b><p><strong>단백질</strong>하루 몸무게 × 1.6~2g. 100kg면 160~200g.</p></div>'+
+     '<div class="why"><b>02</b><p><strong>단백질</strong>하루 몸무게 × 1.6~2g.'+(kg?' 지금 '+fmt(kg)+'kg면 '+Math.round(kg*1.6)+'~'+Math.round(kg*2)+'g.':'')+'</p></div>'+
      '<div class="why"><b>03</b><p><strong>체지방</strong>복근·어깨 라인은 체지방이 낮아야 보여요. 몸무게는 운동 갈 때마다 적고, 하루 숫자 말고 주 평균으로 보기.</p></div></div></details>';
   h+='<details class="acc"><summary>세트 강도</summary><div class="in">'+
      '<div class="why"><b>01</b><p><strong>실제로 한 횟수 적기</strong>미리 채워진 숫자는 최소치예요. 거기서 멈추지 말고 1~2개 남을 때까지 한 다음, 한 만큼 고치기. 그래야 무게 올리기 추천이 맞아요.</p></div>'+
