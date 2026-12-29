@@ -1,5 +1,5 @@
 /* GYM 서비스워커 — 앱 셸·자세 사진은 미리 캐시, 기구 사진은 처음 볼 때 캐시 (오프라인 지원) */
-const CACHE = 'gym-v2';
+const CACHE = 'gym-v3';
 const IMGC = 'gym-img-v1';
 const SHELL = [
   './',
@@ -26,8 +26,8 @@ const SHELL = [
   './img/f_butterfly_1.webp',
   './img/f_calf_0.webp',
   './img/f_calf_1.webp',
-  './img/f_chestpress_0.webp',
-  './img/f_chestpress_1.webp',
+  './img/f_dbpress_0.webp',
+  './img/f_dbpress_1.webp',
   './img/f_crunch_0.webp',
   './img/f_crunch_1.webp',
   './img/f_curl_0.webp',
