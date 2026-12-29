@@ -1,13 +1,16 @@
 /* GYM 서비스워커 — 앱 셸·자세 사진은 미리 캐시, 기구 사진은 처음 볼 때 캐시 (오프라인 지원) */
-const CACHE = 'gym-v3';
+importScripts('./remind.js');
+const CACHE = 'gym-v4';
 const IMGC = 'gym-img-v1';
 const SHELL = [
   './',
   './index.html',
+  './remind.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
+  './icons/badge.png',
   './img/f_bbincline_0.webp',
   './img/f_bbincline_1.webp',
   './img/f_pulldown_0.webp',
@@ -83,4 +86,33 @@ self.addEventListener('fetch', e => {
       .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; })
       .catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
   );
+});
+
+/* 할 일 알림: 크롬이 하루 한 번쯤 깨워 주면(periodicsync) 남은 할 일이 있을 때만 하나로 묶어 보여요. 몸무게 숫자는 넣지 않아요 */
+async function remind(test) {
+  const G = self.GymRemind, now = new Date(), st = await G.kget('state'), list = G.due(st, now);
+  if (!test) {
+    const h = now.getHours();
+    if (h < 8 || h >= 22 || !st || !st.nt || !list.length) return;
+    if (await G.kget('last') === G.iso(now)) return;
+    const open = await self.clients.matchAll({ type: 'window' });
+    if (open.some(c => c.visibilityState === 'visible')) return;
+  }
+  const a = list[0] || { t: '테스트 알림이에요', s: '지금은 남은 할 일이 없어요' };
+  const body = list.length > 1 ? list.slice(1).map(x => x.t).join('\n') : a.s;
+  await self.registration.showNotification(a.t, {
+    body, tag: test ? 'gym-test' : G.TAG, icon: './icons/icon-192.png', badge: './icons/badge.png', lang: 'ko'
+  });
+  if (!test) await G.kput('last', G.iso(now));
+}
+self.addEventListener('periodicsync', e => { if (e.tag === self.GymRemind.TAG) e.waitUntil(remind(false)); });
+self.addEventListener('message', e => { if (e.data && e.data.t === 'test') e.waitUntil(remind(true)); });
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(cs => {
+    const c = cs[0];
+    if (!c) return self.clients.openWindow('./#home');
+    c.postMessage({ go: 'home' });
+    return c.focus();
+  }));
 });

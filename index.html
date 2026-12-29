@@ -365,6 +365,32 @@ textarea.code{width:100%;height:80px;margin-top:8px;border:1.5px solid var(--inb
 .toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;z-index:90;background:var(--tx);color:var(--ink);font-weight:800;font-size:14px;border-radius:999px;padding:10px 18px;transition:opacity .2s ease-out,transform .2s ease-out;white-space:nowrap;pointer-events:none;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 footer{font-size:11.5px;color:var(--mu);line-height:1.6;margin:18px 4px 0}
+/* 오늘 할 일 · 몸 사진 */
+.todo{padding:12px 16px 4px;border-color:color-mix(in srgb,var(--warn) 45%,var(--ln))}
+.todo .lbl{color:var(--warn)}
+.todo .td{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border-bottom:1px solid var(--ln);padding:8px 0}
+.todo .td:last-child{border:0}
+.todo .td b{display:block;font-size:15px}
+.todo .td small{display:block;font-size:12.5px;color:var(--mu)}
+.todo button.td:after{content:"›";font-size:22px;color:var(--mu)}
+.phg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.phg.two{grid-template-columns:1fr 1fr}
+.pht{position:relative;aspect-ratio:3/4;border-radius:var(--r1);overflow:hidden;background:var(--bg);border:1.5px dashed var(--inb);display:flex;align-items:center;justify-content:center}
+.pht.has{border:1px solid var(--ln)}
+.pht i{font-style:normal;font-size:30px;line-height:1;color:var(--mu);margin-bottom:18px}
+.pht img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pht span{position:absolute;left:0;right:0;bottom:0;padding:5px 0;font-size:12.5px;font-weight:800;text-align:center;color:var(--mu)}
+.pht.has span{background:rgba(10,10,12,.72);color:var(--tx)}
+.phg.hid .pht img{filter:blur(20px);transform:scale(1.25)}
+.phd{display:flex;gap:6px;overflow-x:auto;margin:12px -16px 0;padding:0 16px 2px;scrollbar-width:none}
+.phd button{flex:none;min-height:40px;padding:0 13px;border-radius:999px;background:var(--s2);border:1.5px solid var(--ln);font-size:13px;font-weight:800;color:var(--mu)}
+.phd button.on{border-color:var(--a1);color:var(--tx)}
+.phc{margin-top:16px;padding-top:14px;border-top:1px solid var(--ln)}
+.phc select{width:100%;height:44px;border:1.5px solid var(--inb);border-radius:var(--r1);background:var(--bg);color:var(--tx);font:inherit;font-size:16px;font-weight:800;padding:0 10px;color-scheme:dark}
+.phc .kg{text-align:center;font-size:12.5px;color:var(--mu)}
+.phc .df{margin-top:10px;font-size:13.5px;font-weight:800}
+.phv{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:var(--r1);background:var(--bg)}
+.btnrow button.del{color:var(--bad)}
 </style>
 </head>
 <body>
@@ -396,7 +422,10 @@ footer{font-size:11.5px;color:var(--mu);line-height:1.6;margin:18px 4px 0}
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="phFile" accept="image/*" hidden>
+<input type="file" id="phImp" hidden>
 
+<script src="remind.js"></script>
 <script>
 (function(){
 const IMG={"bb_v4": "https://gymboxx-images-prod.supp.fitness/machine/BootyBuilder_Plate-Loaded_Platinum-V4(Hip-thrust).png", "hs_bench": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Benches_Olympic-Flat-Bench.png", "hs_highrow": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-High-Row.png", "hs_incline": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-Incline-Press.png", "hs_isorow": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-Row.png", "ic_cable": "https://gymboxx-images-prod.supp.fitness/machine/Icarian_CABLES_8-Stack-Multi-Station-SmCrl", "lf_abs": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Pro2-Series_Abdominal-Crunch.png", "lf_biceps": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Pro2-Series_Biceps-Curl.png", "lf_legcurl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Seated-Leg-Curl.png", "lf_legext": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Leg-Extension.png", "lf_pecfly": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia_Pectoral-Fly_Rear-Deltoid.png", "lg_calf": "https://gymboxx-images-prod.supp.fitness/machine/Legend-Fitness_PLATE_LOADED_Standing-Calf-O9c9j", "mx_pecfly": "https://gymboxx-images-prod.supp.fitness/machine/Matrix_Pin_Ultra_Pec-Fly-Rear-Delt-G7-S22.png", "nt_legpress": "https://gymboxx-images-prod.supp.fitness/machine/NEWTECH_Plate-Loaded_M-TORTURE-LINE_Power-Leg-Press.png", "us_rack": "https://gymboxx-images-prod.supp.fitness/machine/USP_RACKS_Half-Rack-with-Weightlifting-Platform.png"}, FRM={"f_butterfly_0": "img/f_butterfly_0.webp", "f_butterfly_1": "img/f_butterfly_1.webp", "f_calf_0": "img/f_calf_0.webp", "f_calf_1": "img/f_calf_1.webp", "f_crunch_0": "img/f_crunch_0.webp", "f_crunch_1": "img/f_crunch_1.webp", "f_curl_0": "img/f_curl_0.webp", "f_curl_1": "img/f_curl_1.webp", "f_highrow_0": "img/f_highrow_0.webp", "f_highrow_1": "img/f_highrow_1.webp", "f_hipthrust_0": "img/f_hipthrust_0.webp", "f_hipthrust_1": "img/f_hipthrust_1.webp", "f_incline_0": "img/f_incline_0.webp", "f_incline_1": "img/f_incline_1.webp", "f_isorow_0": "img/f_isorow_0.webp", "f_isorow_1": "img/f_isorow_1.webp", "f_lateral_0": "img/f_lateral_0.webp", "f_lateral_1": "img/f_lateral_1.webp", "f_legcurl_0": "img/f_legcurl_0.webp", "f_legcurl_1": "img/f_legcurl_1.webp", "f_legext_0": "img/f_legext_0.webp", "f_legext_1": "img/f_legext_1.webp", "f_legpress_0": "img/f_legpress_0.webp", "f_legpress_1": "img/f_legpress_1.webp", "f_pushdown_0": "img/f_pushdown_0.webp", "f_pushdown_1": "img/f_pushdown_1.webp", "f_reversefly_0": "img/f_reversefly_0.webp", "f_reversefly_1": "img/f_reversefly_1.webp", "f_shoulder_0": "img/f_shoulder_0.webp", "f_shoulder_1": "img/f_shoulder_1.webp"};
@@ -633,16 +662,110 @@ function bwLogHTML(){const B=BW(),d=bwSel||today(),ks=Object.keys(B).sort().reve
     (ks.length?'<ul class="bwl">'+ks.slice(0,10).map(k=>'<li><button type="button" data-act="bw-pick" data-d="'+esc(k)+'"><span>'+md(piso(k))+' '+WD[piso(k).getDay()]+'</span><b class="num">'+esc(B[k])+'kg</b></button></li>').join('')+'</ul><p class="small" style="margin:8px 0 0">날짜를 누르면 고칠 수 있어요. 비우고 저장하면 지워져요.</p>':'')}
 function bwRefresh(){const busy=el=>{const a=document.activeElement;return a&&a.tagName==='INPUT'&&el.contains(a)};
   const h=$('bwHome'),l=$('bwLog');if(h&&!busy(h))h.innerHTML=bwHomeHTML();
-  if($('tab-log').hidden){renderLog();return}
+  todoRefresh();if($('tab-log').hidden){renderLog();return}
+  phRefresh();
   if(l&&!busy(l))l.innerHTML=bwLogHTML();document.querySelectorAll('[data-wk-open]').forEach(x=>{x.querySelector('summary .kv').innerHTML=summ(piso(x.dataset.wkOpen))})}
 function bwCommit(el,tap){const d=el.dataset.bw,cur=BW()[d]||'',raw=el.value.trim().replace(',','.').replace(/[^\d.]/g,''),v=raw===''?'':fmt(+raw);
   if(v===''&&cur===''){if(tap)toast('몸무게를 적고 저장해 주세요');return}
   if(v!==''&&!(+v>=30&&+v<=250)){toast('숫자를 다시 확인해 주세요');el.value=cur;return}
   if(v!==cur){const B=BW();if(v==='')delete B[d];else B[d]=v;jset('bw',B);bwSel=null;setTimeout(bwRefresh,300)}
   el.value=v;toast(v===''?md(piso(d))+' 몸무게를 지웠어요':md(piso(d))+' 몸무게 '+v+'kg 저장')}
+/* ---------- 오늘 할 일 · 알림 ---------- */
+const R=window.GymRemind||{EVERY:14,GAP:3,TAG:'',due:()=>[],kput:()=>Promise.resolve(),phAll:()=>Promise.reject(),phPut:()=>Promise.reject(),phDel:()=>Promise.reject()};
+const NK={p:['사진 찍는 날','마지막 사진에서 2주 지나면'],w:['몸무게','그날 아직 안 적었으면'],t:['쉰 날','마지막 운동에서 3일 지나면']};
+const nOn=k=>get('n:'+k)!=='0';
+const ntOn=()=>get('nt')==='1'&&'Notification' in window&&Notification.permission==='granted';
+const rState=()=>{const L=log(),l=L[L.length-1];return {nt:ntOn(),on:{p:nOn('p')&&!!PH,w:nOn('w'),t:nOn('t')},ph:phLast(),bw:Object.keys(BW()).sort().pop()||null,wo:l?l.t:null,nx:DAYS[nextDay()].ko,sess:!!sess()}};
+/* 서비스워커는 localStorage를 못 읽어서, 판정에 필요한 날짜만 IndexedDB에 같이 남김 */
+let rT;function rSync(){clearTimeout(rT);if(!PH&&!phErr)return;rT=setTimeout(()=>R.kput('state',rState()).catch(()=>{}),200)}
+function todoHTML(){const a=R.due(rState(),new Date());
+  return a.length?'<div class="card todo"><div class="lbl">오늘 할 일</div>'+a.map(x=>{const t='<span><b>'+esc(x.t)+'</b><small>'+esc(x.s)+'</small></span>';return x.k==='t'?'<div class="td">'+t+'</div>':'<button type="button" class="td" data-act="todo" data-k="'+x.k+'">'+t+'</button>'}).join('')+'</div>':''}
+function todoRefresh(){const t=$('todo');if(t)t.innerHTML=todoHTML();rSync()}
+let ntMsg='';
+const NT_APP='앱을 꺼 둔 동안에도 받으려면 크롬에서 "홈 화면에 추가"한 앱으로 열어 주세요.',NT_NO='알림이 막혀 있어요. 폰 설정의 앱 알림에서 GYM(없으면 Chrome)을 허용해 주세요.';
+const swReady=()=>'serviceWorker' in navigator&&/^https?:/.test(location.protocol)?navigator.serviceWorker.ready:Promise.reject();
+function ntHTML(){const sw=(on,at,n)=>'<button type="button" class="sw'+(on?' on':'')+'" '+at+' role="switch" aria-checked="'+on+'" aria-label="'+n+'"></button>';
+  return '<div class="tog"><span>폰 알림<small>앱을 꺼 둬도 하루 한 번쯤 와요. 시각은 폰이 정해요</small></span>'+sw(ntOn(),'data-act="nt"','폰 알림')+'</div>'+
+    Object.keys(NK).map(k=>'<div class="tog"><span>'+NK[k][0]+'<small>'+NK[k][1]+'</small></span>'+sw(nOn(k),'data-act="nt-k" data-k="'+k+'"',NK[k][0]+' 알림')+'</div>').join('')+
+    '<div class="btnrow"><button type="button" data-act="nt-test">테스트 알림</button></div>'+(ntMsg?'<p class="small" style="margin:8px 0 0">'+ntMsg+'</p>':'')}
+function ntRefresh(){const c=$('ntCard');if(c)c.innerHTML=ntHTML()}
+async function ntSync(){ntMsg='';
+  try{if('Notification' in window&&Notification.permission==='denied'){ntMsg=NT_NO;return}
+    const reg=await swReady();if(!reg.periodicSync){if(ntOn())ntMsg=NT_APP;return}
+    if(ntOn())await reg.periodicSync.register(R.TAG,{minInterval:12*36e5});else await reg.periodicSync.unregister(R.TAG)
+  }catch(e){if(ntOn())ntMsg=NT_APP}finally{ntRefresh()}}
+async function ntAsk(){if(!('Notification' in window)){toast('이 브라우저는 폰 알림이 안 돼요');return false}
+  const p=await Notification.requestPermission();if(p==='granted')return true;ntMsg=p==='denied'?NT_NO:'';ntRefresh();toast('알림을 허용해야 켤 수 있어요');return false}
+async function ntToggle(){if(ntOn())set('nt','0');else{if(!await ntAsk())return;set('nt','1');toast('폰 알림을 켰어요')}rSync();ntSync()}
+async function ntTest(){if(!await ntAsk())return;try{const reg=await swReady();await R.kput('state',rState());reg.active.postMessage({t:'test'});toast('테스트 알림을 보냈어요')}catch(e){toast('알림을 보내지 못했어요')}}
+const ntClear=()=>swReady().then(r=>r.getNotifications({tag:R.TAG})).then(a=>a.forEach(n=>n.close())).catch(()=>{});
+
+/* ---------- 몸 사진 (이 폰의 IndexedDB에만 저장) ---------- */
+const PK={f:'앞',s:'옆',b:'뒤'},PHMAX=85*1024;
+let PH=null,phErr=false,phShow=false,phDay=null,phA=null,phB=null,phTo=null;
+const phDays=()=>PH?[...new Set(Object.values(PH).map(x=>x.d))].sort():[];
+const phLast=()=>PH?Object.values(PH).filter(x=>x.k!=='b').map(x=>x.d).sort().pop()||null:null;
+const phURL=x=>x.url||(x.url=URL.createObjectURL(x.blob));
+const pd=d=>(d.slice(0,4)===today().slice(0,4)?'':d.slice(2,4)+'년 ')+md(piso(d));
+const phKg=d=>bwAvg(mon(piso(d)));
+function phTile(d,k,cmp){const x=PH[d+'|'+k];
+  return '<button type="button" class="pht'+(x?' has':'')+'" data-act="ph-tile" data-d="'+d+'" data-k="'+k+'" aria-label="'+pd(d)+' '+PK[k]+' 사진 '+(x?'보기':'넣기')+'">'+(x?'<img src="'+phURL(x)+'" alt="">':'<i aria-hidden="true">+</i>')+'<span>'+PK[k]+(k==='b'&&!x?' (선택)':'')+'</span></button>'}
+function phCmp(ds){const a=ds.indexOf(phA)>=0?phA:ds[0],b=ds.indexOf(phB)>=0?phB:ds[ds.length-1],wa=phKg(a),wb=phKg(b),ks=Object.keys(PK).filter(k=>PH[a+'|'+k]&&PH[b+'|'+k]);
+  const sel=(id,v,n)=>'<select id="'+id+'" aria-label="비교할 '+n+' 날짜">'+ds.map(d=>'<option value="'+d+'"'+(d===v?' selected':'')+'>'+pd(d)+'</option>').join('')+'</select>';
+  const kg=v=>'<div class="kg num">'+(v==null?'그 주 몸무게 없음':'주 평균 '+fmt(v)+'kg')+'</div>',df=wa!=null&&wb!=null?Math.round((wb-wa)*10)/10:null;
+  return '<div class="phc"><div class="lbl">비교</div><div class="phg two'+(phShow?'':' hid')+'">'+sel('phA',a,'이전')+sel('phB',b,'이후')+kg(wa)+kg(wb)+ks.map(k=>phTile(a,k)+phTile(b,k)).join('')+'</div>'+
+    (ks.length?'':'<p class="small">두 날짜에 같은 방향 사진이 없어요.</p>')+(df!=null&&a!==b?'<div class="df num">주 평균 몸무게 '+(df===0?'변화 없음':(df>0?'+':'−')+Math.abs(df)+'kg')+'</div>':'')+'</div>'}
+function phHTML(){const ds=phDays(),d=phDay||today(),l=phLast();
+  let h='<div class="row"><div class="lbl">몸 사진</div>'+(ds.length?'<button type="button" class="pillbtn" data-act="ph-show">'+(phShow?'가리기':'보이기')+'</button>':'')+'</div>';
+  if(!PH)return h+'<p class="small">'+(phErr?'이 화면에서는 사진을 저장할 수 없어요. 일반 크롬으로 열어 주세요.':'불러오는 중')+'</p>';
+  h+='<div class="small" style="margin-top:4px">'+(l?'마지막 '+pd(l)+', 다음은 '+md(addD(piso(l),R.EVERY)):'앞, 옆 2장이면 돼요. 같은 자리, 같은 조명에서 찍기')+'</div>'+
+    '<label class="datein">찍은 날<input type="date" id="phDate" value="'+d+'" max="'+today()+'"></label>'+
+    '<div class="phg'+(phShow?'':' hid')+'">'+Object.keys(PK).map(k=>phTile(d,k)).join('')+'</div>';
+  if(ds.length)h+='<div class="phd">'+ds.slice().reverse().map(x=>'<button type="button" class="'+(x===d?'on':'')+'" data-act="ph-day" data-d="'+x+'">'+pd(x)+'</button>').join('')+'</div>';
+  if(ds.length>1)h+=phCmp(ds);
+  const n=Object.keys(PH).length;
+  return h+'<div class="btnrow" style="margin-top:14px">'+(n?'<button type="button" data-act="ph-exp">사진 백업</button>':'')+'<button type="button" data-act="ph-imp">백업 불러오기</button></div>'+
+    '<p class="small" style="margin:8px 0 0">사진은 이 폰에만 있어요. '+(n?n+'장, '+fmt(Object.values(PH).reduce((a,x)=>a+x.blob.size,0)/1048576)+'MB. 백업 파일에는 사진이 그대로 들어 있으니 남에게 보내지 말기.':'앱을 닫으면 다시 흐리게 가려져요.')+'</p>'}
+function phRefresh(){const c=$('phCard');if(c)c.innerHTML=phHTML()}
+function phPick(d,k){phTo={d,k};const i=$('phFile');i.value='';i.click()}
+/* 긴 쪽 1280px부터 화질을 낮춰 가며 85KB 안쪽으로. 캔버스로 다시 그려서 위치 정보도 같이 빠짐 */
+function phShrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('read'))};
+  im.onload=async()=>{try{const W=im.naturalWidth,H=im.naturalHeight,enc=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));let best=null;
+    for(const L of [1280,1080,900]){const s=Math.min(1,L/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*s));c.height=Math.max(1,Math.round(H*s));
+      const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);
+      for(const q of [.8,.7,.6,.5]){let b=await enc(c,'image/webp',q);if(!b||b.type!=='image/webp')b=await enc(c,'image/jpeg',q);if(!b)throw new Error('read');
+        if(!best||b.size<best.size)best=b;if(b.size<=PHMAX){ok(b);return}}}
+    ok(best)}catch(e){no(e)}finally{URL.revokeObjectURL(u)}};
+  im.src=u})}
+function phKeep(list){list.forEach(x=>{const o=PH[x.id];if(o&&o.url)URL.revokeObjectURL(o.url);PH[x.id]=Object.assign({},x)})}
+async function phAdd(file,to){let b;toast('사진을 줄이는 중');
+  try{b=await phShrink(file)}catch(e){toast('이 사진은 못 읽어요. JPG로 골라 주세요');return}
+  const x={id:to.d+'|'+to.k,d:to.d,k:to.k,blob:b};
+  try{await R.phPut([x])}catch(e){toast('저장하지 못했어요. 폰 용량을 확인해 주세요');return}
+  phKeep([x]);phDay=to.d;phShow=true;phRefresh();todoRefresh();toast(pd(to.d)+' '+PK[to.k]+' 사진 저장, '+Math.round(b.size/1024)+'KB');
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}}
+function phView(x){const w=phKg(x.d);openSheet('<div id="phSheet"><h2>'+pd(x.d)+' '+PK[x.k]+'</h2><img class="phv" src="'+phURL(x)+'" alt="'+pd(x.d)+' '+PK[x.k]+' 사진"><p class="small">'+Math.round(x.blob.size/1024)+'KB'+(w!=null?', 주 평균 '+fmt(w)+'kg':'')+'</p>'+
+  '<div class="btnrow"><button type="button" data-act="ph-rep" data-d="'+x.d+'" data-k="'+x.k+'">다른 사진으로</button><button type="button" class="del" data-act="ph-del" data-d="'+x.d+'" data-k="'+x.k+'">지우기</button><button type="button" data-act="ph-close">닫기</button></div></div>')}
+async function phRemove(d,k){const id=d+'|'+k,x=PH[id];if(!x||!confirm(pd(d)+' '+PK[k]+' 사진을 지울까요?'))return;
+  try{await R.phDel(id)}catch(e){toast('지우지 못했어요');return}
+  if(x.url)URL.revokeObjectURL(x.url);delete PH[id];closeSheet();phRefresh();todoRefresh();toast('사진을 지웠어요')}
+const phB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
+async function phExport(){try{const items=[];for(const x of Object.values(PH))items.push({d:x.d,k:x.k,img:await phB64(x.blob)});
+  const u=URL.createObjectURL(new Blob([JSON.stringify({gymph:1,made:today(),items})],{type:'application/json'})),a=document.createElement('a');
+  a.href=u;a.download='gym-photo-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast('사진 '+items.length+'장을 파일로 받았어요')}catch(e){toast('백업 파일을 만들지 못했어요')}}
+async function phImport(file){let list;
+  try{const o=JSON.parse(await file.text());if(o.gymph!==1)throw 0;
+    list=o.items.map(x=>{const m=/^data:(image\/(?:webp|jpeg));base64,([A-Za-z0-9+\/=]+)$/.exec(x.img);if(!m||!/^\d{4}-\d\d-\d\d$/.test(x.d)||!PK[x.k])throw 0;
+      return {id:x.d+'|'+x.k,d:x.d,k:x.k,blob:new Blob([Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0))],{type:m[1]})}});if(!list.length)throw 0}catch(e){toast('사진 백업 파일이 아니에요');return}
+  const dup=list.filter(x=>PH[x.id]).length;if(!confirm('사진 '+list.length+'장을 불러올까요?'+(dup?'\n이미 있는 '+dup+'장은 백업 파일의 사진으로 바뀌어요.':'')))return;
+  try{await R.phPut(list)}catch(e){toast('저장하지 못했어요. 폰 용량을 확인해 주세요');return}
+  phKeep(list);phRefresh();todoRefresh();toast('사진 '+list.length+'장을 불러왔어요')}
+function phLoad(){R.phAll().then(a=>{PH={};a.forEach(x=>PH[x.id]=x)},()=>{phErr=true}).then(()=>{phRefresh();todoRefresh()})}
+
 function renderHome(){
   const now=new Date(),s=sess(),nd=nextDay(),D=DAYS[nd],ws=weekStats(THIS),L=log();
-  let h='<header class="lt"><div><h1>'+(now.getMonth()+1)+'월 '+now.getDate()+'일 '+WD[now.getDay()]+'요일</h1><div class="sub">'+weekNo(THIS)+'주차</div><div class="sub">목표: 정대진 같은 스포츠모델 체형</div></div></header>';
+  let h='<header class="lt"><div><h1>'+(now.getMonth()+1)+'월 '+now.getDate()+'일 '+WD[now.getDay()]+'요일</h1><div class="sub">'+weekNo(THIS)+'주차</div><div class="sub">목표: 정대진 같은 스포츠모델 체형</div></div></header><div id="todo">'+todoHTML()+'</div>';
   if(s){const SD=DAYS[s.d];
     h+='<div class="card resume" style="--a1:'+SD.c[0]+'"><div class="lbl">진행 중인 운동</div><div class="t" style="margin-top:6px">'+SD.ko+'</div><div class="meta"><span class="num">'+doneCount(s)+' / '+setCount(s)+'세트</span><span class="num">운동 '+clock(elapsedMs(s))+'</span>'+(s.pausedAt?'<span>일시정지</span>':'')+'</div>'+
        '<button class="cta" style="--d1:'+SD.c[0]+'" data-go="work" type="button">'+IC.play+'이어서 하기</button></div>';
@@ -661,7 +784,7 @@ function renderHome(){
   h+='</div>';
   h+='<div class="sec"><h2>몸무게</h2><span>운동 갈 때마다</span></div><div class="card" id="bwHome">'+bwHomeHTML()+'</div>';
   h+='<div style="margin:6px 4px"><span class="savechip'+(OK?'':' bad')+'">'+(OK?'저장 OK, 운동 기록 '+L.length+'회':'여기선 저장이 안 돼요')+'</span></div>';
-  $('tab-home').innerHTML=h;
+  $('tab-home').innerHTML=h;rSync();
 }
 
 /* ---------- 운동 ---------- */
@@ -719,6 +842,7 @@ function renderLog(){
   let h='<header class="lt"><div><h1>기록</h1><div class="sub">'+n+'주차 ('+md(THIS)+' ~ '+md(addD(THIS,6))+')</div></div></header>';
   h+='<div class="card"><div class="row"><div class="lbl">이번 주 체크</div><div class="small">'+n+'주차</div></div>'+editor(THIS)+'</div>';
   h+='<div class="card" id="bwLog">'+bwLogHTML()+'</div>';
+  h+='<div class="card" id="phCard">'+phHTML()+'</div>';
   const recent=L.slice().reverse().slice(0,12);
   h+='<div class="sec"><h2>최근 운동</h2><span>누적 '+L.length+'회</span></div><div class="card" style="padding:6px 14px">'+(recent.length?'<ul class="hlist">'+recent.map(x=>{const d=new Date(x.t);
     return '<li><div class="hdate"><b>'+d.getDate()+'</b><span>'+(d.getMonth()+1)+'월 '+WD[d.getDay()]+'</span></div><div class="t"><b><span class="dayc '+x.d+'">'+DAYS[x.d].code+'</span> '+DAYS[x.d].ko+'</b><small class="kv">'+(x.sets!=null?'<span>'+x.sets+'세트</span><span>'+(x.vol||0).toLocaleString()+'kg</span><span>'+(x.dur||0)+'분</span>':'<span>운동 완료 체크</span>')+'</small></div>'+(x.prs?'<span class="prb">PR '+x.prs+'</span>':'')+'</li>'}).join('')+'</ul>':'<p class="small" style="padding:10px 0">아직 없어요. 운동을 끝내고 "완료"를 누르면 쌓여요.</p>')+'</div>';
@@ -729,11 +853,12 @@ function renderLog(){
   let past='';for(let m=addD(THIS,-7),k=0;m>=startMon()&&k<20;m=addD(m,-7),k++)past+='<details class="acc" data-wk-open="'+iso(m)+'"><summary><span><b>'+weekNo(m)+'주차</b> <span class="small">'+md(m)+' ~ '+md(addD(m,6))+'</span><small class="kv">'+summ(m)+'</small></span></summary><div class="in">'+editor(m)+'</div></details>';
   h+='<div class="sec"><h2>지난 주차</h2><span>눌러서 고치기</span></div>'+(past||'<p class="small" style="margin:0 4px">1주차가 끝나면 여기 쌓여요.</p>');
   let cnt=0;try{for(let i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf(P)===0)cnt++}catch(e){}
+  h+='<div class="sec"><h2>알림</h2><span>할 일이 남았을 때만</span></div><div class="card" id="ntCard">'+ntHTML()+'</div>';
   h+='<div class="sec"><h2>설정 · 저장</h2></div><div class="card">'+
      '<div class="tog"><span>휴식 끝 알림음</span><button type="button" class="sw'+(soundOn()?' on':'')+'" data-act="tog-snd" role="switch" aria-checked="'+soundOn()+'" aria-label="알림음"></button></div>'+
      '<div class="tog"><span>운동 중 화면 켜두기</span><button type="button" class="sw'+(wakeOn()?' on':'')+'" data-act="tog-wake" role="switch" aria-checked="'+wakeOn()+'" aria-label="화면 켜두기"></button></div>'+
      '<div style="margin-top:12px"><span class="savechip'+(OK?'':' bad')+'">'+(OK?'저장 OK, 항목 '+cnt+'개':'여기선 저장이 안 돼요')+'</span></div>'+
-     '<p class="small">이 주소(홈 화면 앱)로 열면 기록이 폰에 계속 남아요. 기록은 서버로 올라가지 않고 이 폰에만 있어요. PC와는 연동되지 않고, 브라우저 데이터를 지우면 사라지니 가끔 백업 코드를 복사해 두기.</p>'+
+     '<p class="small">이 주소(홈 화면 앱)로 열면 기록이 폰에 계속 남아요. 기록은 서버로 올라가지 않고 이 폰에만 있어요. PC와는 연동되지 않고, 브라우저 데이터를 지우면 사라지니 가끔 백업 코드를 복사해 두기. 몸 사진은 코드에 안 들어가니 위의 "사진 백업"으로 따로 받기.</p>'+
      '<div class="btnrow"><button type="button" data-act="backup">백업 코드 복사</button><button type="button" data-act="restore">붙여넣은 코드로 복원</button></div>'+
      '<textarea class="code" id="codeBox" aria-label="백업 코드" placeholder="백업 코드가 여기 나와요. 복원할 땐 여기에 붙여넣기"></textarea>'+
      '<label class="datein">1주차 시작 주<input type="date" id="startDate" value="'+iso(startMon())+'"></label></div>';
@@ -871,6 +996,18 @@ document.addEventListener('click',ev=>{
     case 'rest-skip':if(s){s.restEnd=null;saveSess(s);cancelBeep();tick()}return;
     case 'bw-save':bwCommit(b.parentNode.querySelector('[data-bw]'),true);return;
     case 'bw-pick':bwSel=ds.d;$('bwLog').innerHTML=bwLogHTML();$('bwLog').querySelector('[data-bw]').focus();return;
+    case 'todo':if(ds.k==='p'){phDay=null;show('log');phRefresh();$('phCard').scrollIntoView({block:'start'})}else{const w=$('bwHome');w.scrollIntoView({block:'center'});w.querySelector('[data-bw]').focus({preventScroll:true})}return;
+    case 'ph-tile':{const x=PH[ds.d+'|'+ds.k];if(!x)phPick(ds.d,ds.k);else if(phShow)phView(x);else{phShow=true;phRefresh()}return}
+    case 'ph-show':phShow=!phShow;phRefresh();return;
+    case 'ph-day':phDay=ds.d;phRefresh();return;
+    case 'ph-rep':closeSheet();phPick(ds.d,ds.k);return;
+    case 'ph-del':phRemove(ds.d,ds.k);return;
+    case 'ph-close':closeSheet();return;
+    case 'ph-exp':phExport();return;
+    case 'ph-imp':$('phImp').value='';$('phImp').click();return;
+    case 'nt':ntToggle();return;
+    case 'nt-k':set('n:'+ds.k,nOn(ds.k)?'0':null);ntRefresh();todoRefresh();return;
+    case 'nt-test':ntTest();return;
     case 'tog-snd':set('snd',soundOn()?'0':'1');if(!soundOn())cancelBeep();renderLog();return;
     case 'tog-wake':set('wake',wakeOn()?'0':'1');wake(!!sess());renderLog();return;
     case 'backup':{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.indexOf(P)===0)o[k.slice(P.length)]=localStorage.getItem(k)}}catch(e){}
@@ -889,18 +1026,22 @@ document.addEventListener('input',ev=>{const el=ev.target,ds=el.dataset;
 document.addEventListener('change',ev=>{const el=ev.target;
   if(el.id==='startDate'&&el.value){set('start',iso(mon(piso(el.value))));renderAll()}
   else if(el.id==='bwDate'){bwSel=el.value||null;$('bwLog').innerHTML=bwLogHTML()}
+  else if(el.id==='phDate'){phDay=el.value||null;phRefresh()}
+  else if(el.id==='phA'||el.id==='phB'){if(el.id==='phA')phA=el.value;else phB=el.value;phRefresh()}
+  else if(el.id==='phFile'){if(el.files[0]&&phTo)phAdd(el.files[0],phTo)}
+  else if(el.id==='phImp'){if(el.files[0]&&PH)phImport(el.files[0])}
   else if(el.dataset.bw)bwCommit(el);
   else if(el.dataset.wk){renderHome()}
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.dataset&&ev.target.dataset.bw)ev.target.blur()});
 document.addEventListener('toggle',ev=>{const d=ev.target;if(d.classList&&d.classList.contains('form')){set('formOpen',d.open?'1':'0');const em=d.querySelector('summary em');if(em)em.textContent=d.open?'접기':'펼치기'}},true);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const nt=mon(Date.now()),nd=today();if(nd!==DAY0){DAY0=nd;THIS=nt;renderAll()}{const ss=sess();if(ss&&!ss.pausedAt)wake(true)}tick()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if($('phSheet'))closeSheet();if(phShow){phShow=false;phRefresh()}rSync();return}ntClear();if(document.visibilityState==='visible'){const nt=mon(Date.now()),nd=today();if(nd!==DAY0){DAY0=nd;THIS=nt;renderAll()}{const ss=sess();if(ss&&!ss.pausedAt)wake(true)}tick()}});
 
 if(!OK)$('nosave').hidden=false;
-renderAll();
+renderAll();phLoad();
 show((location.hash||'').slice(1)||(sess()?'work':get('tab'))||'home',false);
 setInterval(tick,1000);
-if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.go){closeSheet();show(e.data.go,true)}});ntSync();ntClear()}
 })();
 </script>
 </body>
